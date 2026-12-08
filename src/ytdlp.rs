@@ -740,7 +740,7 @@ async fn attempt(
         on_title(title);
     }
     check(&info, cfg).map_err(DlError::Rejected)?;
-    let kind = if info.audio_only() { Kind::Audio } else { kind };
+    let kind = if info.audio_only() && kind == Kind::Video { Kind::Audio } else { kind };
     let plan =
         plan(&info, kind, cap, cfg.max_file_bytes, cfg.audio_format == AudioFormat::Auto).map_err(DlError::Rejected)?;
     log::debug!("plan: {plan:?}");

@@ -357,10 +357,64 @@ pub struct Ready {
     pub probed: Probed,
 }
 
+/// Convert audio to Telegram Voice note format (OGG/Opus).
+async fn to_voice_ogg(cfg: &Config, input: &Path, stage: &watch::Sender<Stage>) -> Option<PathBuf> {
+    let output = input.with_file_name("voice.ogg");
+    let mut cmd = proc::command(&cfg.ffmpeg_bin, cfg.child_nice);
+    cmd.args(["-hide_banner", "-loglevel", "error", "-nostdin", "-y", "-i"])
+        .arg(input)
+        .args(["-vn", "-c:a", "libopus", "-b:a", "64k", "-vbr", "on", "-application", "audio"])
+        .arg(&output);
+    cmd.stderr(Stdio::piped());
+    stage.send_replace(Stage::Processing);
+    let out = proc::run(cmd, Duration::from_secs(180), |_| ControlFlow::Continue(())).await.ok()?;
+    let produced = output.metadata().map(|m| m.len() > 0).unwrap_or(false);
+    if out.ok && produced {
+        let _ = std::fs::remove_file(input);
+        Some(output)
+    } else {
+        log::warn!("voice opus conversion failed: {}", out.stderr.trim());
+        let _ = std::fs::remove_file(&output);
+        None
+    }
+}
+
 /// Inspect the download, convert it only if needed, and gather upload metadata.
 pub async fn prepare(cfg: &Config, fetched: Fetched, stage: &watch::Sender<Stage>) -> Ready {
     let Fetched { mut path, thumb, title, performer, duration, probed } = fetched;
     let kind = probed.kind;
+
+    if kind == Kind::Voice {
+        let prepare_started = std::time::Instant::now();
+        let (final_path, media_kind) = match to_voice_ogg(cfg, &path, stage).await {
+            Some(ogg) => (ogg, MediaKind::Voice),
+            None => (path, MediaKind::Audio),
+        };
+        let ext_str = final_path.extension().map(|e| e.to_string_lossy().to_string()).unwrap_or_else(|| "ogg".into());
+        let file_name = format!("{}.{ext_str}", util::sanitize_filename(&title, 120));
+        let named = final_path.with_file_name(&file_name);
+        let path = if named != final_path && std::fs::rename(&final_path, &named).is_ok() { named } else { final_path };
+        let dur = if duration > 0.0 {
+            duration
+        } else {
+            ffprobe(cfg, &path).await.map(|i| i.duration).unwrap_or(0.0)
+        };
+        let size = path.metadata().map(|m| m.len()).unwrap_or(0);
+        log::info!("voice preparation stage completed in {:.0?}", prepare_started.elapsed());
+        return Ready {
+            path,
+            file_name,
+            kind: media_kind,
+            title,
+            performer,
+            duration: dur.round().max(0.0) as u32,
+            width: None,
+            height: None,
+            thumb: None,
+            size,
+            probed,
+        };
+    }
 
     // Fast path: for audio downloads where duration is already known, skip ffprobe entirely.
     if kind == Kind::Audio && duration > 0.0 {

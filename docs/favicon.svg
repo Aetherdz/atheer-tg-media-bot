@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <rect width="64" height="64" rx="14" fill="#090b0f"/>
+  <rect x="2" y="2" width="60" height="60" rx="12" stroke="#d9b573" stroke-opacity="0.35" stroke-width="1.5"/>
+  <!-- Stylized geometric feather + download chevron -->
+  <path d="M45 14C34 15 24 23 20 35L17 44L26 41C38 37 46 27 45 14Z" stroke="#d9b573" stroke-width="2.4" stroke-linejoin="round" fill="#d9b573" fill-opacity="0.12"/>
+  <path d="M17 44L38 23" stroke="#d9b573" stroke-width="2" stroke-linecap="round"/>
+  <path d="M35 38V49M35 49L29.5 43.5M35 49L40.5 43.5" stroke="#2aabee" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

@@ -1,0 +1,22 @@
+# Build & runtime artifacts
+/target
+target/
+Cargo.lock.bak
+**/*.rs.bk
+
+# Secrets & local runtime data (NEVER commit!)
+.env
+.env.*
+!.env.example
+data/
+cookies/*
+!cookies/.gitkeep
+*.log
+*.log.*
+
+# OS / editor noise
+.DS_Store
+Thumbs.db
+*.swp
+.idea/
+.vscode/

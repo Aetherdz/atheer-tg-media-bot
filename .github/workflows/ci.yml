@@ -1,0 +1,26 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  rust-check:
+    name: Rust Test, Clippy & Release Check
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: clippy
+      - uses: Swatinem/rust-cache@v2
+      - name: Run unit tests
+        run: cargo test --locked
+      - name: Run clippy
+        run: cargo clippy --all-targets --locked -- -D warnings
+      - name: Release check
+        run: cargo check --release --locked
+      - name: Validate Docker Compose
+        run: docker compose --env-file .env.example config --quiet

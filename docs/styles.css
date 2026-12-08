@@ -1,0 +1,1709 @@
+/* ==========================================================================
+   Atheer TG Media Bot — Dark Obsidian & Telegram-Craft Editorial Stylesheet
+   Strict RTL (ar) | Zero generic gradients | Architectural hairline grid
+   ========================================================================== */
+
+:root {
+  --bg: #090b0f;
+  --bg-elevated: #0d1016;
+  --surface: #11161f;
+  --surface-2: #161c27;
+  --surface-hover: #1c2432;
+
+  --border: rgba(226, 232, 240, 0.085);
+  --border-strong: rgba(226, 232, 240, 0.16);
+  --border-gold: rgba(217, 181, 115, 0.3);
+
+  --fg: #f3f5f8;
+  --fg-muted: #9aa4b4;
+  --fg-subtle: #6e798c;
+
+  --gold: #d9b573;
+  --gold-dim: #b49254;
+  --gold-soft: rgba(217, 181, 115, 0.1);
+
+  /* Telegram Bot API 9.4 Accent Grammar */
+  --tg-blue: #2aabee;
+  --tg-blue-dark: #1d8cc6;
+  --tg-blue-soft: rgba(42, 171, 238, 0.14);
+  --tg-green: #22c55e;
+  --tg-green-dark: #189948;
+  --tg-green-soft: rgba(34, 197, 94, 0.14);
+  --tg-red: #ef4444;
+  --tg-red-soft: rgba(239, 68, 68, 0.14);
+
+  /* Telegram dark chat surfaces */
+  --chat-bg: #0b1118;
+  --chat-chrome: #131b26;
+  --chat-bubble: #182330;
+  --chat-bubble-user: #1d4d6b;
+  --chat-quote-bg: rgba(217, 181, 115, 0.08);
+  --chat-btn: rgba(255, 255, 255, 0.075);
+  --chat-btn-hover: rgba(255, 255, 255, 0.13);
+
+  --font-sans: "IBM Plex Sans Arabic", system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  --radius-xs: 6px;
+  --radius-sm: 10px;
+  --radius-md: 14px;
+  --radius-lg: 18px;
+
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --max-w: 1180px;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  color-scheme: dark;
+  background-color: var(--bg);
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  background-color: var(--bg);
+  color: var(--fg);
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+  /* Subtle architectural drafting grid */
+  background-image:
+    linear-gradient(to left, rgba(226, 232, 240, 0.028) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(226, 232, 240, 0.028) 1px, transparent 1px);
+  background-size: 56px 56px;
+  background-position: top center;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+
+code, pre, .mono {
+  font-family: var(--font-mono);
+}
+
+.ltr {
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+:focus-visible {
+  outline: 2px solid var(--tg-blue);
+  outline-offset: 2px;
+}
+
+.container {
+  width: 100%;
+  max-width: var(--max-w);
+  margin-inline: auto;
+  padding-inline: 24px;
+}
+
+/* ==========================================================================
+   Header & Navigation
+   ========================================================================== */
+
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background: rgba(9, 11, 15, 0.86);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 66px;
+  gap: 20px;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 11px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
+
+.brand-mark {
+  width: 34px;
+  height: 34px;
+  border-radius: 9px;
+  display: block;
+  flex-shrink: 0;
+}
+
+.brand-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.15;
+}
+
+.brand-name {
+  font-size: 1.05rem;
+  color: var(--gold);
+  letter-spacing: 0.02em;
+}
+
+.brand-sub {
+  font-size: 0.72rem;
+  color: var(--fg-subtle);
+  font-family: var(--font-mono);
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.nav-links a {
+  display: inline-flex;
+  align-items: center;
+  padding: 7px 13px;
+  border-radius: var(--radius-xs);
+  font-size: 0.9rem;
+  color: var(--fg-muted);
+  transition: color 0.18s var(--ease-out), background-color 0.18s var(--ease-out);
+}
+
+.nav-links a:hover {
+  color: var(--fg);
+  background: rgba(255, 255, 255, 0.045);
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 18px;
+  border-radius: var(--radius-sm);
+  font-size: 0.92rem;
+  font-weight: 600;
+  border: 1px solid transparent;
+  transition: transform 0.16s var(--ease-out), background-color 0.18s var(--ease-out), border-color 0.18s var(--ease-out), color 0.18s var(--ease-out);
+  white-space: nowrap;
+}
+
+.btn:active {
+  transform: translateY(1px);
+}
+
+.btn-primary {
+  background: var(--tg-blue);
+  color: #06131c;
+  border-color: rgba(255, 255, 255, 0.16);
+}
+
+.btn-primary:hover {
+  background: #3bb6f5;
+}
+
+.btn-secondary {
+  background: var(--surface);
+  color: var(--fg);
+  border-color: var(--border-strong);
+}
+
+.btn-secondary:hover {
+  background: var(--surface-2);
+  border-color: rgba(226, 232, 240, 0.28);
+}
+
+.btn-sm {
+  padding: 7px 13px;
+  font-size: 0.84rem;
+}
+
+.menu-toggle {
+  display: none;
+  width: 40px;
+  height: 40px;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-xs);
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  color: var(--fg);
+}
+
+.mobile-drawer {
+  display: none;
+  border-top: 1px solid var(--border);
+  background: var(--bg-elevated);
+  padding: 14px 24px 18px;
+}
+
+.mobile-drawer.is-open {
+  display: block;
+}
+
+.mobile-drawer nav {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.mobile-drawer a {
+  padding: 10px 12px;
+  border-radius: var(--radius-xs);
+  color: var(--fg-muted);
+  font-size: 0.95rem;
+}
+
+.mobile-drawer a:hover {
+  background: var(--surface);
+  color: var(--fg);
+}
+
+/* ==========================================================================
+   Hero — Split Editorial & Live Pipeline Telemetry
+   ========================================================================== */
+
+.hero {
+  padding-block: 68px 56px;
+  border-bottom: 1px solid var(--border);
+}
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+  gap: 44px;
+  align-items: center;
+}
+
+.hero-meta {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--border-gold);
+  background: var(--gold-soft);
+  color: var(--gold);
+  font-size: 0.82rem;
+  font-weight: 500;
+  margin-bottom: 20px;
+}
+
+.status-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--tg-green);
+  flex-shrink: 0;
+}
+
+.hero h1 {
+  margin: 0 0 18px;
+  font-size: clamp(2rem, 4vw, 3.05rem);
+  line-height: 1.2;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+}
+
+.hero h1 .atheer-script {
+  color: var(--gold);
+  font-weight: 600;
+}
+
+.hero-lead {
+  margin: 0 0 28px;
+  font-size: 1.04rem;
+  color: var(--fg-muted);
+  max-width: 56ch;
+}
+
+.hero-cta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+/* Razor-sharp One-Line Automated Installer Card */
+.installer-card {
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  margin-bottom: 26px;
+}
+
+.installer-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 14px;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+}
+
+.installer-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.inst-tab {
+  padding: 5px 11px;
+  font-size: 0.77rem;
+  font-weight: 600;
+  border-radius: 7px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--fg-muted);
+  transition: color 0.16s var(--ease-out), background-color 0.16s var(--ease-out), border-color 0.16s var(--ease-out);
+}
+
+.inst-tab:hover {
+  color: var(--fg);
+  background: rgba(255, 255, 255, 0.045);
+}
+
+.inst-tab[aria-selected="true"] {
+  color: var(--fg);
+  background: var(--tg-blue-soft);
+  border-color: rgba(42, 171, 238, 0.42);
+}
+
+.installer-cmd-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 13px 15px;
+  background: #06080c;
+}
+
+.installer-cmd-scroll {
+  min-width: 0;
+  flex: 1;
+  overflow-x: auto;
+  scrollbar-width: thin;
+}
+
+.installer-cmd-scroll code {
+  display: block;
+  white-space: nowrap;
+  font-size: 0.81rem;
+  color: #e6edf7;
+}
+
+.installer-cmd-scroll .cmd-prompt {
+  color: var(--gold);
+  margin-inline-end: 8px;
+  user-select: none;
+}
+
+.installer-note {
+  padding: 9px 15px;
+  border-top: 1px solid var(--border);
+  background: rgba(17, 22, 31, 0.48);
+  font-size: 0.78rem;
+  color: var(--fg-muted);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.installer-note strong {
+  color: var(--gold);
+  font-weight: 600;
+}
+
+.deploy-installer-wrap {
+  margin-bottom: 24px;
+}
+
+.spec-strip {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--bg-elevated);
+  overflow: hidden;
+}
+
+.spec-cell {
+  padding: 15px 16px;
+  border-inline-start: 1px solid var(--border);
+}
+
+.spec-cell:first-child {
+  border-inline-start: 0;
+}
+
+.spec-val {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: var(--fg);
+  margin-bottom: 2px;
+}
+
+.spec-val.is-gold {
+  color: var(--gold);
+}
+
+.spec-val.is-blue {
+  color: var(--tg-blue);
+}
+
+.spec-label {
+  font-size: 0.78rem;
+  color: var(--fg-subtle);
+  display: block;
+}
+
+/* Hero Artifact: Rust + aria2c + Local Bot API Pipeline Panel */
+.pipeline-card {
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+}
+
+.pipeline-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 13px 18px;
+  border-bottom: 1px solid var(--border);
+  background: var(--surface);
+  gap: 12px;
+}
+
+.pipeline-title {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--fg);
+}
+
+.pipeline-tag {
+  font-family: var(--font-mono);
+  font-size: 0.73rem;
+  color: var(--gold);
+  background: var(--gold-soft);
+  border: 1px solid var(--border-gold);
+  padding: 2px 8px;
+  border-radius: 999px;
+}
+
+.pipeline-body {
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.pipe-step {
+  display: grid;
+  grid-template-columns: 32px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  background: var(--surface);
+}
+
+.pipe-index {
+  width: 28px;
+  height: 28px;
+  border-radius: 7px;
+  background: var(--surface-2);
+  border: 1px solid var(--border-strong);
+  display: grid;
+  place-items: center;
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  color: var(--gold);
+  font-weight: 600;
+}
+
+.pipe-main strong {
+  display: block;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--fg);
+}
+
+.pipe-main span {
+  display: block;
+  font-size: 0.78rem;
+  color: var(--fg-muted);
+  margin-top: 2px;
+}
+
+.pipe-badge {
+  font-family: var(--font-mono);
+  font-size: 0.73rem;
+  padding: 4px 8px;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  background: var(--bg-elevated);
+  color: var(--fg-muted);
+  white-space: nowrap;
+}
+
+.pipe-badge.is-blue {
+  color: var(--tg-blue);
+  border-color: rgba(42, 171, 238, 0.3);
+  background: var(--tg-blue-soft);
+}
+
+.pipe-badge.is-green {
+  color: var(--tg-green);
+  border-color: rgba(34, 197, 94, 0.3);
+  background: var(--tg-green-soft);
+}
+
+.pipeline-foot {
+  padding: 12px 18px;
+  border-top: 1px solid var(--border);
+  background: rgba(17, 22, 31, 0.6);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 0.78rem;
+  color: var(--fg-subtle);
+}
+
+.pipeline-foot code {
+  color: var(--gold);
+  font-size: 0.76rem;
+}
+
+/* ==========================================================================
+   Section Headers
+   ========================================================================== */
+
+.section {
+  padding-block: 76px;
+  border-bottom: 1px solid var(--border);
+}
+
+.section-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 18px;
+  margin-bottom: 36px;
+}
+
+.section-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--gold);
+  margin-bottom: 8px;
+}
+
+.section-title {
+  margin: 0;
+  font-size: clamp(1.5rem, 2.7vw, 2.15rem);
+  line-height: 1.25;
+  font-weight: 700;
+}
+
+.section-desc {
+  margin: 8px 0 0;
+  color: var(--fg-muted);
+  max-width: 60ch;
+  font-size: 0.97rem;
+}
+
+/* ==========================================================================
+   Section 2 — Interactive Telegram Live Showcase (4 Tabs)
+   ========================================================================== */
+
+.showcase-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+  gap: 32px;
+  align-items: start;
+}
+
+.tab-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.tab-btn {
+  width: 100%;
+  text-align: right;
+  padding: 16px 18px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border);
+  background: var(--bg-elevated);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  transition: border-color 0.18s var(--ease-out), background-color 0.18s var(--ease-out);
+}
+
+.tab-btn:hover {
+  background: var(--surface);
+  border-color: var(--border-strong);
+}
+
+.tab-btn[aria-selected="true"] {
+  background: var(--surface);
+  border-color: var(--tg-blue);
+  box-shadow: inset -3px 0 0 var(--tg-blue);
+}
+
+.tab-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.tab-title {
+  font-weight: 600;
+  font-size: 0.98rem;
+  color: var(--fg);
+}
+
+.tab-num {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--fg-subtle);
+}
+
+.tab-btn[aria-selected="true"] .tab-num {
+  color: var(--tg-blue);
+}
+
+.tab-summary {
+  font-size: 0.85rem;
+  color: var(--fg-muted);
+  line-height: 1.55;
+}
+
+.tab-tech-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 4px;
+}
+
+.tech-pill {
+  font-family: var(--font-mono);
+  font-size: 0.71rem;
+  color: var(--gold);
+  background: rgba(217, 181, 115, 0.08);
+  border: 1px solid rgba(217, 181, 115, 0.2);
+  padding: 2px 7px;
+  border-radius: 5px;
+}
+
+/* Telegram Chat Window */
+.tg-window {
+  background: var(--chat-bg);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.tg-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 13px 16px;
+  background: var(--chat-chrome);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  gap: 12px;
+}
+
+.tg-bot-id {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+}
+
+.tg-avatar {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: #0d131b;
+  border: 1.5px solid var(--border-gold);
+  display: grid;
+  place-items: center;
+  font-size: 1rem;
+  flex-shrink: 0;
+}
+
+.tg-bot-meta strong {
+  display: block;
+  font-size: 0.94rem;
+  color: var(--fg);
+  line-height: 1.2;
+}
+
+.tg-bot-meta span {
+  display: block;
+  font-size: 0.76rem;
+  color: var(--tg-blue);
+}
+
+.tg-api-pill {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--fg-muted);
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--border);
+  padding: 4px 9px;
+  border-radius: 999px;
+}
+
+.tg-stage {
+  position: relative;
+  padding: 18px 16px 20px;
+  min-height: 470px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+
+.tg-toast {
+  position: absolute;
+  top: 12px;
+  inset-inline: 16px;
+  z-index: 6;
+  margin-inline: auto;
+  width: fit-content;
+  max-width: calc(100% - 32px);
+  padding: 7px 14px;
+  border-radius: 999px;
+  background: rgba(15, 23, 34, 0.96);
+  border: 1px solid var(--tg-blue);
+  color: var(--fg);
+  font-size: 0.79rem;
+  text-align: center;
+  opacity: 0;
+  transform: translateY(-6px);
+  pointer-events: none;
+  transition: opacity 0.2s var(--ease-out), transform 0.2s var(--ease-out);
+}
+
+.tg-toast.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.tg-toast.is-success {
+  border-color: var(--tg-green);
+}
+
+.tg-panel {
+  display: none;
+  flex-direction: column;
+  gap: 11px;
+  animation: fadeSlide 0.22s var(--ease-out);
+}
+
+.tg-panel.is-active {
+  display: flex;
+}
+
+@keyframes fadeSlide {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.tg-msg {
+  max-width: 92%;
+  border-radius: 13px;
+  font-size: 0.86rem;
+  line-height: 1.6;
+}
+
+.tg-msg-user {
+  align-self: flex-start;
+  background: var(--chat-bubble-user);
+  color: #edf7ff;
+  padding: 9px 13px;
+  border-start-start-radius: 4px;
+}
+
+.tg-msg-user .tg-link {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: #a9dfff;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  word-break: break-all;
+}
+
+.tg-msg-bot {
+  align-self: flex-end;
+  width: 100%;
+  max-width: 430px;
+}
+
+.tg-bubble {
+  background: var(--chat-bubble);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 13px;
+  border-start-end-radius: 4px;
+  overflow: hidden;
+}
+
+.tg-bubble-body {
+  padding: 12px 14px;
+}
+
+.tg-time {
+  display: block;
+  text-align: left;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  color: rgba(255, 255, 255, 0.45);
+  margin-top: 6px;
+}
+
+/* Media Thumbnail Mock inside Telegram */
+.tg-thumb {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  background: linear-gradient(135deg, #162130 0%, #0e141e 100%);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 12px 14px;
+  overflow: hidden;
+}
+
+.tg-thumb::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(to left, rgba(217, 181, 115, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(217, 181, 115, 0.06) 1px, transparent 1px);
+  background-size: 24px 24px;
+  pointer-events: none;
+}
+
+.tg-thumb-top {
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.tg-platform-badge {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  padding: 3px 8px;
+  border-radius: 6px;
+  background: rgba(9, 11, 15, 0.78);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  color: var(--fg);
+}
+
+.tg-play-circle {
+  position: relative;
+  align-self: center;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  background: rgba(9, 11, 15, 0.78);
+  border: 1.5px solid rgba(255, 255, 255, 0.35);
+  display: grid;
+  place-items: center;
+}
+
+.tg-play-circle svg {
+  width: 18px;
+  height: 18px;
+  fill: var(--fg);
+  margin-inline-start: 2px;
+}
+
+.tg-thumb-bottom {
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+/* Slideshow 2x2 Album Grid */
+.tg-album {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 2px;
+  background: #0b1118;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.tg-album-tile {
+  aspect-ratio: 4 / 3;
+  background: #141f2d;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 9px 10px;
+}
+
+.tg-album-tile:nth-child(2) { background: #192434; }
+.tg-album-tile:nth-child(3) { background: #131d2a; }
+.tg-album-tile:nth-child(4) { background: #1c2738; }
+
+.tg-album-idx {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  color: var(--gold);
+  background: rgba(9, 11, 15, 0.7);
+  padding: 2px 6px;
+  border-radius: 4px;
+  align-self: flex-start;
+}
+
+.tg-album-meta {
+  font-family: var(--font-mono);
+  font-size: 0.67rem;
+  color: var(--fg-muted);
+}
+
+.tg-album-more {
+  position: absolute;
+  inset: 0;
+  background: rgba(9, 11, 15, 0.62);
+  display: grid;
+  place-items: center;
+  font-family: var(--font-mono);
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--fg);
+}
+
+/* Audio Track Bubble */
+.tg-audio-row {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 10px 13px;
+  background: var(--chat-bubble);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 13px;
+  margin-top: 6px;
+}
+
+.tg-audio-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--tg-blue);
+  color: #06131c;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.tg-audio-meta strong {
+  display: block;
+  font-size: 0.82rem;
+  color: var(--fg);
+}
+
+.tg-audio-meta span {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--fg-muted);
+}
+
+/* Atheer Authentic Framing inside Telegram Bubble */
+.atheer-frame-header {
+  font-weight: 700;
+  color: var(--fg);
+  margin-bottom: 3px;
+}
+
+.atheer-border {
+  color: var(--gold);
+  font-size: 0.77rem;
+  letter-spacing: 0.01em;
+  opacity: 0.9;
+  user-select: all;
+}
+
+.atheer-quote {
+  margin: 8px 0 0;
+  padding: 4px 10px;
+  border-inline-start: 2.5px solid var(--gold);
+  background: var(--chat-quote-bg);
+  border-radius: 4px;
+  font-size: 0.8rem;
+  color: var(--gold);
+  display: inline-block;
+}
+
+.tg-progress-bar {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 0.86rem;
+  color: var(--tg-blue);
+  background: rgba(42, 171, 238, 0.09);
+  padding: 3px 8px;
+  border-radius: 6px;
+  letter-spacing: 0.04em;
+}
+
+/* Telegram Bot API 9.4 Inline Keyboard */
+.tg-kbd {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  margin-top: 6px;
+}
+
+.tg-kbd-row {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+  gap: 5px;
+}
+
+.tg-btn {
+  border: 0;
+  border-radius: 8px;
+  padding: 9px 10px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: #ffffff;
+  background: var(--chat-btn);
+  transition: background-color 0.16s var(--ease-out), transform 0.12s var(--ease-out);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  text-align: center;
+}
+
+.tg-btn:hover {
+  background: var(--chat-btn-hover);
+}
+
+.tg-btn:active {
+  transform: scale(0.985);
+}
+
+.tg-btn.style-primary {
+  background: var(--tg-blue);
+  color: #ffffff;
+}
+
+.tg-btn.style-primary:hover {
+  background: #36b4f5;
+}
+
+.tg-btn.style-success {
+  background: var(--tg-green);
+  color: #04190c;
+}
+
+.tg-btn.style-success:hover {
+  background: #34d36c;
+}
+
+.tg-btn.style-danger {
+  background: rgba(239, 68, 68, 0.22);
+  color: #fecaca;
+  border: 1px solid rgba(239, 68, 68, 0.45);
+}
+
+.tg-btn.style-danger:hover {
+  background: rgba(239, 68, 68, 0.34);
+}
+
+.demo-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 10px 14px;
+  background: var(--chat-chrome);
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.demo-controls-group {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.mini-btn {
+  padding: 5px 10px;
+  font-size: 0.76rem;
+  border-radius: 6px;
+  border: 1px solid var(--border-strong);
+  background: var(--surface);
+  color: var(--fg-muted);
+  transition: color 0.15s, border-color 0.15s, background-color 0.15s;
+}
+
+.mini-btn:hover, .mini-btn.is-active {
+  color: var(--fg);
+  border-color: var(--tg-blue);
+  background: var(--tg-blue-soft);
+}
+
+/* ==========================================================================
+   Section 3 — Speed Engine Architectural Ledger
+   ========================================================================== */
+
+.engine-grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.engine-card {
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.engine-card.span-7 { grid-column: span 7; }
+.engine-card.span-5 { grid-column: span 5; }
+.engine-card.span-12 { grid-column: span 12; }
+
+.engine-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.engine-card h3 {
+  margin: 0;
+  font-size: 1.12rem;
+  font-weight: 700;
+}
+
+.engine-card p {
+  margin: 0;
+  color: var(--fg-muted);
+  font-size: 0.92rem;
+}
+
+.fact-list {
+  list-style: none;
+  margin: 4px 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.fact-list li {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 10px;
+  align-items: baseline;
+  font-size: 0.9rem;
+  color: var(--fg-muted);
+  padding-top: 10px;
+  border-top: 1px solid var(--border);
+}
+
+.fact-list li:first-child {
+  padding-top: 0;
+  border-top: 0;
+}
+
+.fact-code {
+  font-family: var(--font-mono);
+  font-size: 0.77rem;
+  color: var(--gold);
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  padding: 2px 7px;
+  border-radius: 5px;
+  white-space: nowrap;
+}
+
+.platform-matrix {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  margin-top: 4px;
+}
+
+.platform-box {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 15px 16px;
+}
+
+.platform-box strong {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 0.93rem;
+  margin-bottom: 6px;
+}
+
+.platform-box span {
+  font-size: 0.84rem;
+  color: var(--fg-muted);
+  display: block;
+}
+
+/* ==========================================================================
+   Section 4 — Docker Quickstart + .env Reference Table
+   ========================================================================== */
+
+.deploy-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  gap: 28px;
+  align-items: start;
+  margin-bottom: 36px;
+}
+
+.step-rail {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.step-card {
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 18px;
+}
+
+.step-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+
+.step-label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+
+.step-badge {
+  width: 26px;
+  height: 26px;
+  border-radius: 7px;
+  background: var(--gold-soft);
+  border: 1px solid var(--border-gold);
+  color: var(--gold);
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  display: grid;
+  place-items: center;
+}
+
+.code-block {
+  position: relative;
+  background: #06080c;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 13px 15px;
+  overflow-x: auto;
+}
+
+.code-block pre {
+  margin: 0;
+  font-size: 0.82rem;
+  line-height: 1.65;
+  color: #dce4f0;
+}
+
+.copy-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 11px;
+  font-size: 0.78rem;
+  font-weight: 500;
+  border-radius: 6px;
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  color: var(--fg-muted);
+  transition: color 0.16s, border-color 0.16s, background-color 0.16s;
+}
+
+.copy-btn:hover {
+  color: var(--fg);
+  border-color: var(--tg-blue);
+}
+
+.copy-btn.is-copied {
+  color: var(--tg-green);
+  border-color: rgba(34, 197, 94, 0.45);
+  background: var(--tg-green-soft);
+}
+
+/* Env Snippet Card */
+.env-card {
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+}
+
+.env-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 13px 16px;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+}
+
+.env-filename {
+  font-family: var(--font-mono);
+  font-size: 0.83rem;
+  color: var(--gold);
+}
+
+.env-card .code-block {
+  border: 0;
+  border-radius: 0;
+  padding: 16px;
+}
+
+.c-comment { color: #677489; }
+.c-key { color: #8fd3fb; }
+.c-val { color: #d9b573; }
+
+/* Responsive Table */
+.table-wrap {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--bg-elevated);
+  overflow-x: auto;
+}
+
+.env-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.88rem;
+  min-width: 640px;
+}
+
+.env-table th,
+.env-table td {
+  padding: 13px 16px;
+  text-align: right;
+  border-bottom: 1px solid var(--border);
+  vertical-align: top;
+}
+
+.env-table th {
+  background: var(--surface);
+  color: var(--fg-muted);
+  font-weight: 600;
+  font-size: 0.82rem;
+}
+
+.env-table tr:last-child td {
+  border-bottom: 0;
+}
+
+.env-table code {
+  font-size: 0.8rem;
+  color: var(--tg-blue);
+  background: rgba(42, 171, 238, 0.08);
+  padding: 2px 6px;
+  border-radius: 4px;
+}
+
+.pill-req {
+  display: inline-block;
+  font-size: 0.72rem;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--gold-soft);
+  color: var(--gold);
+  border: 1px solid var(--border-gold);
+}
+
+.pill-opt {
+  display: inline-block;
+  font-size: 0.72rem;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--surface-2);
+  color: var(--fg-muted);
+  border: 1px solid var(--border);
+}
+
+/* ==========================================================================
+   Section 5 — Admin Commands Grid
+   ========================================================================== */
+
+.admin-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.cmd-card {
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 18px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.cmd-card.is-wide {
+  grid-column: span 2;
+}
+
+.cmd-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.cmd-syntax {
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  color: var(--gold);
+  background: #06080c;
+  border: 1px solid var(--border);
+  padding: 5px 10px;
+  border-radius: 7px;
+}
+
+.cmd-card p {
+  margin: 0;
+  font-size: 0.89rem;
+  color: var(--fg-muted);
+}
+
+/* ==========================================================================
+   Footer
+   ========================================================================== */
+
+.site-footer {
+  padding-block: 36px 46px;
+}
+
+.footer-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  font-size: 0.86rem;
+  color: var(--fg-subtle);
+}
+
+.footer-mark {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--gold);
+  font-weight: 600;
+}
+
+.footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
+}
+
+.footer-links a {
+  color: var(--fg-muted);
+  transition: color 0.16s;
+}
+
+.footer-links a:hover {
+  color: var(--fg);
+}
+
+/* ==========================================================================
+   Responsive Breakpoints (1024px, 768px, 480px)
+   ========================================================================== */
+
+@media (max-width: 1024px) {
+  .hero-grid,
+  .showcase-layout,
+  .deploy-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .engine-card.span-7,
+  .engine-card.span-5 {
+    grid-column: span 12;
+  }
+
+  .platform-matrix {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 768px) {
+  .container {
+    padding-inline: 16px;
+  }
+
+  .nav-links,
+  .header-actions .btn-desktop {
+    display: none;
+  }
+
+  .menu-toggle {
+    display: inline-flex;
+  }
+
+  .hero {
+    padding-block: 44px 40px;
+  }
+
+  .section {
+    padding-block: 52px;
+  }
+
+  .spec-strip {
+    grid-template-columns: 1fr;
+  }
+
+  .spec-cell {
+    border-inline-start: 0;
+    border-top: 1px solid var(--border);
+  }
+
+  .spec-cell:first-child {
+    border-top: 0;
+  }
+
+  .admin-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .cmd-card.is-wide {
+    grid-column: span 1;
+  }
+
+  .pipe-step {
+    grid-template-columns: 28px minmax(0, 1fr);
+  }
+
+  .pipe-badge {
+    grid-column: 2;
+    justify-self: start;
+  }
+
+  .tg-stage {
+    min-height: 430px;
+    padding: 14px 12px 16px;
+  }
+
+  .atheer-border {
+    font-size: 0.7rem;
+  }
+
+  .installer-cmd-row {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+  }
+
+  .installer-cmd-row .copy-btn {
+    justify-content: center;
+    width: 100%;
+    padding-block: 8px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

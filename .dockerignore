@@ -1,0 +1,9 @@
+target
+.env
+data
+cookies
+plugins
+.git
+.github
+docs
+*.md

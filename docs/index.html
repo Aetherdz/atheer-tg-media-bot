@@ -1,0 +1,842 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>𝑨𝒕𝒉𝒆𝒆𝒓 — بوت تيليجرام فائق السرعة لتحميل الوسائط (Rust + aria2c + Local Bot API)</title>
+  <meta name="description" content="بوت تيليجرام مفتوح المصدر بلغة Rust لتحميل الوسائط بأقصى سرعة (90+ MB/s عبر aria2c وLocal Bot API حتى 2 GB)، بواجهة عربية أصيلة وأزرار Telegram Bot API 9.4 الملونة.">
+  <meta name="theme-color" content="#090b0f">
+  <link rel="canonical" href="https://aetherdz.github.io/atheer-tg-media-bot/">
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg">
+
+  <!-- Open Graph / Twitter -->
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ar_AR">
+  <meta property="og:title" content="𝑨𝒕𝒉𝒆𝒆𝒓 — Atheer TG Media Bot">
+  <meta property="og:description" content="محرك تحميل وسائط ذاتي الاستضافة بلغة Rust: تنزيل متوازي بـ 16 اتصال aria2c، بدون إعادة ترميز، ورفع محلي حتى 2 GB بهوية 𝑨𝒕𝒉𝒆𝒆𝒓 العربية.">
+  <meta property="og:url" content="https://aetherdz.github.io/atheer-tg-media-bot/">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="𝑨𝒕𝒉𝒆𝒆𝒓 — Atheer TG Media Bot">
+  <meta name="twitter:description" content="بوت تيليجرام بلغة Rust لتحميل الوسائط بسرعات تتجاوز 90 MB/s مع دعم Local Bot API حتى 2 GB.">
+
+  <!-- Typography: IBM Plex Sans Arabic + JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand" aria-label="𝑨𝒕𝒉𝒆𝒆𝒓 الصفحة الرئيسية">
+        <img src="./favicon.svg" alt="" width="34" height="34" class="brand-mark">
+        <span class="brand-text">
+          <span class="brand-name">𝑨𝒕𝒉𝒆𝒆𝒓</span>
+          <span class="brand-sub ltr">tg-media-bot · Rust</span>
+        </span>
+      </a>
+
+      <nav aria-label="التنقل الرئيسي">
+        <ul class="nav-links">
+          <li><a href="#showcase">معاينة تيليجرام</a></li>
+          <li><a href="#engine">محرك السرعة</a></li>
+          <li><a href="#deploy">التنصيب الفوري</a></li>
+          <li><a href="#admin">أوامر الإدارة</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <a href="https://github.com/Aetherdz/atheer-tg-media-bot" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm btn-desktop">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.09 3.29 9.4 7.86 10.92.58.11.79-.25.79-.55v-1.94c-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.47.11-3.06 0 0 .97-.31 3.18 1.18a11.04 11.04 0 0 1 5.79 0c2.21-1.49 3.18-1.18 3.18-1.18.63 1.59.23 2.77.11 3.06.74.81 1.19 1.84 1.19 3.1 0 4.42-2.7 5.39-5.27 5.68.42.36.79 1.07.79 2.15v3.19c0 .31.21.67.8.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>
+          <span>GitHub</span>
+        </a>
+        <a href="#deploy" class="btn btn-primary btn-sm">ابدأ التنصيب</a>
+        <button id="menu-toggle" class="menu-toggle" type="button" aria-label="فتح القائمة" aria-expanded="false" aria-controls="mobile-drawer">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <div id="mobile-drawer" class="mobile-drawer">
+      <nav aria-label="قائمة الجوال">
+        <a href="#showcase">معاينة تيليجرام الحية</a>
+        <a href="#engine">محرك السرعة القصوى</a>
+        <a href="#deploy">التنصيب بسطر واحد و Docker</a>
+        <a href="#admin">دليل أوامر الإدارة</a>
+        <a href="https://github.com/Aetherdz/atheer-tg-media-bot" target="_blank" rel="noopener noreferrer">المستودع على GitHub ↗</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- ====================================================================
+         HERO: Editorial Split + One-Line Installer + Real Engine Pipeline
+         ==================================================================== -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="hero-meta">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span>Rust · aria2c ×16 · Telegram Bot API 9.4</span>
+          </div>
+
+          <h1>محرك تحميل وسائط فائق السرعة لتيليجرام — بهوية <span class="atheer-script">𝑨𝒕𝒉𝒆𝒆𝒓</span></h1>
+
+          <p class="hero-lead">
+            نسخة مطوّرة جذرياً بلغة <strong>Rust</strong> من <code>antlis/tg-media-bot</code>، مُهندسة لاستهلاك كامل سرعة السيرفرات السحابية (أكثر من 90&nbsp;MB/s)، مع رفع محلي حتى <strong>2&nbsp;GB</strong> بدون نسخ عبر HTTP، وتجربة عربية متكاملة بأزرار تيليجرام الملونة.
+          </p>
+
+          <!-- Prominent One-Line Automated Installer Card -->
+          <div class="installer-card" data-installer-card>
+            <div class="installer-bar">
+              <div class="installer-tabs" role="tablist" aria-label="وضع التنصيب السريع">
+                <button type="button" class="inst-tab" role="tab" aria-selected="true" data-inst-mode="auto">تلقائي (شامل)</button>
+                <button type="button" class="inst-tab" role="tab" aria-selected="false" data-inst-mode="docker">Docker (2 GB)</button>
+                <button type="button" class="inst-tab" role="tab" aria-selected="false" data-inst-mode="native">لوحات / بدون Docker</button>
+              </div>
+              <span class="mono" style="font-size:0.72rem;color:var(--fg-subtle);">install.sh</span>
+            </div>
+
+            <div class="installer-cmd-row">
+              <div class="installer-cmd-scroll ltr">
+                <code><span class="cmd-prompt">$</span><span data-inst-cmd>curl -fsSL https://raw.githubusercontent.com/Aetherdz/atheer-tg-media-bot/main/install.sh | bash</span></code>
+              </div>
+              <button
+                type="button"
+                class="copy-btn"
+                data-inst-copy
+                data-copy="curl -fsSL https://raw.githubusercontent.com/Aetherdz/atheer-tg-media-bot/main/install.sh | bash"
+                aria-label="نسخ أمر التنصيب التلقائي"
+              >
+                <span class="copy-label">نسخ الأمر</span>
+              </button>
+            </div>
+
+            <div class="installer-note">
+              <span data-inst-note>يكتشف Docker أو لوحات الاستضافة مثل atlair.gg تلقائياً ويجهّز .env وجميع الأدوات.</span>
+            </div>
+          </div>
+
+          <div class="hero-cta">
+            <a href="#showcase" class="btn btn-primary">جرّب معاينة البوت التفاعلية</a>
+            <a href="https://github.com/Aetherdz/atheer-tg-media-bot" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">استعراض الكود المصدري ↗</a>
+          </div>
+
+          <div class="spec-strip" aria-label="المواصفات الفعلية للمحرك">
+            <div class="spec-cell">
+              <span class="spec-val is-blue ltr">90+ MB/s</span>
+              <span class="spec-label">سحب متوازي بـ 16 اتصال aria2c</span>
+            </div>
+            <div class="spec-cell">
+              <span class="spec-val is-gold ltr">2 GB</span>
+              <span class="spec-label">حد الرفع عبر Local Bot API</span>
+            </div>
+            <div class="spec-cell">
+              <span class="spec-val ltr">~10 MB RAM</span>
+              <span class="spec-label">استهلاك نواة Rust الأساسي</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Architectural Execution Pipeline Panel -->
+        <aside class="pipeline-card" aria-label="مسار المعالجة الحقيقي داخل البوت">
+          <div class="pipeline-head">
+            <span class="pipeline-title">
+              <span class="status-dot" aria-hidden="true"></span>
+              <span>مسار البيانات داخل المحرك</span>
+            </span>
+            <span class="pipeline-tag ltr">Zero-Transcode</span>
+          </div>
+
+          <div class="pipeline-body">
+            <div class="pipe-step">
+              <span class="pipe-index">01</span>
+              <div class="pipe-main">
+                <strong>استخراج ذكي وتوجيه حسب المنصة</strong>
+                <span>يوتيوب ببطاقة اختيار، وتيك توك/إنستغرام/إكس بتحميل فوري، وسلايدشو عبر <code>tikwm</code> و<code>gallery-dl</code>.</span>
+              </div>
+              <span class="pipe-badge is-blue ltr">Deno JIT</span>
+            </div>
+
+            <div class="pipe-step">
+              <span class="pipe-index">02</span>
+              <div class="pipe-main">
+                <strong>تنزيل متعدد القنوات وكاش دائم</strong>
+                <span>16 اتصال <code>aria2c</code> مع <code>CONCURRENT_FRAGMENTS=16</code> وتجزئة <code>--http-chunk-size 10M</code>.</span>
+              </div>
+              <span class="pipe-badge ltr">16x aria2c</span>
+            </div>
+
+            <div class="pipe-step">
+              <span class="pipe-index">03</span>
+              <div class="pipe-main">
+                <strong>حفظ الجودة الأصلية بدون إعادة ترميز</strong>
+                <span>تفضيل <code>H.264 / AAC</code> مع <code>TRANSCODE=never</code>، وتحويل <code>OGG/Opus</code> حقيقي للرسائل الصوتية.</span>
+              </div>
+              <span class="pipe-badge ltr">H.264 / Opus</span>
+            </div>
+
+            <div class="pipe-step">
+              <span class="pipe-index">04</span>
+              <div class="pipe-main">
+                <strong>تسليم مباشر للـ Local Bot API</strong>
+                <span>مشاركة مجلد <code>/data/tmp</code> بين الحاويتين لتسليم ملفات تصل إلى 2&nbsp;GB بالمسار مباشرة.</span>
+              </div>
+              <span class="pipe-badge is-green ltr">Shared FS</span>
+            </div>
+          </div>
+
+          <div class="pipeline-foot">
+            <span>تحديث حالة التحميل كل 3 ثوانٍ داخل إطار:</span>
+            <code>⸢ 🪶╎𝑨𝒕𝒉𝒆𝒆𝒓 ⸥</code>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         SECTION 2: Interactive 4-Tab Telegram Live Showcase
+         ==================================================================== -->
+    <section id="showcase" class="section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="section-kicker">01 // معاينة حية لرسائل تيليجرام</div>
+            <h2 class="section-title">تجربة ذكية مخصصة لكل منصة</h2>
+            <p class="section-desc">
+              تنقّل بين التبويبات الأربعة واضغط الأزرار الملونة داخل المحادثة المحاكاة لمعاينة المخرجات الحقيقية لـ <strong>𝑨𝒕𝒉𝒆𝒆𝒓</strong> مع أزرار Telegram Bot API 9.4.
+            </p>
+          </div>
+        </div>
+
+        <div class="showcase-layout">
+          <!-- 4 Interactive Tabs -->
+          <div class="tab-list" role="tablist" aria-label="نماذج تجربة تيليجرام الحية">
+            <button type="button" class="tab-btn" role="tab" aria-selected="true" aria-controls="panel-youtube" id="tab-youtube" data-tg-tab="youtube">
+              <div class="tab-head">
+                <span class="tab-title">1. بطاقة يوتيوب التفاعلية</span>
+                <span class="tab-num">01</span>
+              </div>
+              <span class="tab-summary">صورة مصغرة مع العنوان، القناة، المدة والمشاهدات، و3 أزرار ملونة للفيديو أو الصوت أو تحويل حقيقي لرسالة صوتية OGG/Opus.</span>
+              <div class="tab-tech-pills">
+                <span class="tech-pill ltr">yt-dlp + Deno JIT</span>
+                <span class="tech-pill ltr">OGG/Opus Voice</span>
+              </div>
+            </button>
+
+            <button type="button" class="tab-btn" role="tab" aria-selected="false" aria-controls="panel-instant" id="tab-instant" data-tg-tab="instant" tabindex="-1">
+              <div class="tab-head">
+                <span class="tab-title">2. تحميل فوري (تيك توك / إنستغرام / إكس)</span>
+                <span class="tab-num">02</span>
+              </div>
+              <span class="tab-summary">تنزيل مباشر بدقة HD بدون خطوات إضافية، مع وصف مختصر موحّد وزرين سريعين لاستخراج الصوت أو إعادة الجلب بأعلى دقة HD.</span>
+              <div class="tab-tech-pills">
+                <span class="tech-pill ltr">HD_HEIGHT=720</span>
+                <span class="tech-pill ltr">MAX_HEIGHT=2160</span>
+              </div>
+            </button>
+
+            <button type="button" class="tab-btn" role="tab" aria-selected="false" aria-controls="panel-gallery" id="tab-gallery" data-tg-tab="gallery" tabindex="-1">
+              <div class="tab-head">
+                <span class="tab-title">3. منشورات الصور والسلايدشو</span>
+                <span class="tab-num">03</span>
+              </div>
+              <span class="tab-summary">سلايدشو تيك توك عبر <code>tikwm</code> (ألبومات سريعة من 10 صور + الصوت المرافق تلقائياً)، وصور إنستغرام وإكس وبينتريست عبر <code>gallery-dl</code> مع تحويل <code>webp</code> تلقائياً.</span>
+              <div class="tab-tech-pills">
+                <span class="tech-pill ltr">tikwm API</span>
+                <span class="tech-pill ltr">gallery-dl + webp→jpg</span>
+              </div>
+            </button>
+
+            <button type="button" class="tab-btn" role="tab" aria-selected="false" aria-controls="panel-progress" id="tab-progress" data-tg-tab="progress" tabindex="-1">
+              <div class="tab-head">
+                <span class="tab-title">4. شريط التقدم + الاشتراك الإجباري</span>
+                <span class="tab-num">04</span>
+              </div>
+              <span class="tab-summary">شريط التقدم الحقيقي ذو 12 خانة داخل إطار <code>𝑨𝒕𝒉𝒆𝒆𝒓</code> المزخرف، وبطاقة الاشتراك الإجباري بزر أزرق للقناة وزر أخضر للتحقق الفوري.</span>
+              <div class="tab-tech-pills">
+                <span class="tech-pill ltr">12-cell bar</span>
+                <span class="tech-pill ltr">Bot API 9.4 colors</span>
+              </div>
+            </button>
+          </div>
+
+          <!-- Simulated Telegram Dark Chat Window -->
+          <div class="tg-window" aria-live="polite">
+            <div class="tg-topbar">
+              <div class="tg-bot-id">
+                <div class="tg-avatar" aria-hidden="true">🪶</div>
+                <div class="tg-bot-meta">
+                  <strong>𝑨𝒕𝒉𝒆𝒆𝒓 Media Bot</strong>
+                  <span class="ltr">@AtheerMediaBot · bot</span>
+                </div>
+              </div>
+              <span class="tg-api-pill ltr">Bot API 9.4</span>
+            </div>
+
+            <div class="tg-stage">
+              <div id="tg-toast" class="tg-toast" role="status" aria-live="polite"></div>
+
+              <!-- TAB 1: YouTube Card -->
+              <div id="panel-youtube" class="tg-panel is-active" role="tabpanel" aria-labelledby="tab-youtube" data-tg-panel="youtube">
+                <div class="tg-msg tg-msg-user">
+                  <span class="tg-link ltr">https://youtu.be/dQw4w9WgXcQ</span>
+                </div>
+
+                <div class="tg-msg tg-msg-bot">
+                  <div class="tg-bubble">
+                    <div class="tg-thumb">
+                      <div class="tg-thumb-top">
+                        <span class="tg-platform-badge">YouTube · 4K / H.264</span>
+                        <span class="tg-platform-badge ltr">HD Ready</span>
+                      </div>
+                      <div class="tg-play-circle" aria-hidden="true">
+                        <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                      </div>
+                      <div class="tg-thumb-bottom">
+                        <span class="ltr">yt-dlp + aria2c</span>
+                        <span class="ltr">08:42</span>
+                      </div>
+                    </div>
+
+                    <div class="tg-bubble-body">
+                      <div>🎬 <strong>بناء خدمات شبكية عالية الأداء بلغة Rust</strong></div>
+                      <div>👤 <strong>قناة الهندسة المفتوحة</strong></div>
+                      <div>🕒 <code class="ltr">08:42</code> - 👁 <strong>1.4M</strong></div>
+                      <div class="atheer-quote">⸢ 🪶╎𝑨𝒕𝒉𝒆𝒆𝒓 ⸥</div>
+                      <span class="tg-time ltr">14:22</span>
+                    </div>
+                  </div>
+
+                  <div class="tg-kbd">
+                    <div class="tg-kbd-row">
+                      <button type="button" class="tg-btn style-primary" data-tg-action="بدء تحميل الفيديو (H.264/AAC) عبر 16 اتصال aria2c...">🎬 Video.</button>
+                    </div>
+                    <div class="tg-kbd-row">
+                      <button type="button" class="tg-btn" data-tg-action="استخراج ملف الصوت الأصلي بدون إعادة ترميز...">🎵 Audio.</button>
+                      <button type="button" class="tg-btn" data-tg-action="تحويل حقيقي إلى رسالة صوتية OGG/Opus عبر FFmpeg...">🎙️ Voice.</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- TAB 2: Instant Download (TikTok / Instagram / X) -->
+              <div id="panel-instant" class="tg-panel" role="tabpanel" aria-labelledby="tab-instant" data-tg-panel="instant">
+                <div class="tg-msg tg-msg-user">
+                  <span class="tg-link ltr">https://www.tiktok.com/@creator/video/7482910482</span>
+                </div>
+
+                <div class="tg-msg tg-msg-bot">
+                  <div class="tg-bubble">
+                    <div class="tg-thumb">
+                      <div class="tg-thumb-top">
+                        <span class="tg-platform-badge">TikTok / Reels / X</span>
+                        <span class="tg-platform-badge ltr">MP4 · 720p HD</span>
+                      </div>
+                      <div class="tg-play-circle" aria-hidden="true">
+                        <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                      </div>
+                      <div class="tg-thumb-bottom">
+                        <span>تحميل فوري بدون قائمة انتظار</span>
+                        <span class="ltr">00:34 · 9.4 MB</span>
+                      </div>
+                    </div>
+
+                    <div class="tg-bubble-body">
+                      <div class="ltr" style="text-align:right;font-family:var(--font-mono);font-size:0.8rem;color:var(--fg-muted);">- @AtheerMediaBot.</div>
+                      <div class="atheer-quote">⸢ 🪶╎𝑨𝒕𝒉𝒆𝒆𝒓 ⸥</div>
+                      <span class="tg-time ltr">14:24</span>
+                    </div>
+                  </div>
+
+                  <div class="tg-kbd">
+                    <div class="tg-kbd-row">
+                      <button type="button" class="tg-btn" data-tg-action="جارٍ استخراج الصوت من المقطع وإرساله كملف صوتي...">تحميل كملف صوتي.</button>
+                    </div>
+                    <div class="tg-kbd-row">
+                      <button type="button" class="tg-btn style-primary" data-tg-action="إعادة الجلب بأعلى دقة متاحة (حتى MAX_HEIGHT=2160)...">تحميل باعلى دقه HD.</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- TAB 3: Photo Posts & Slideshows -->
+              <div id="panel-gallery" class="tg-panel" role="tabpanel" aria-labelledby="tab-gallery" data-tg-panel="gallery">
+                <div class="tg-msg tg-msg-user">
+                  <span class="tg-link ltr">https://vt.tiktok.com/ZSY9xSlideshow/</span>
+                </div>
+
+                <div class="tg-msg tg-msg-bot">
+                  <div class="tg-bubble">
+                    <div class="tg-album" aria-label="ألبوم 10 صور">
+                      <div class="tg-album-tile">
+                        <span class="tg-album-idx">01/10</span>
+                        <span class="tg-album-meta ltr">tikwm · JPG</span>
+                      </div>
+                      <div class="tg-album-tile">
+                        <span class="tg-album-idx">02/10</span>
+                        <span class="tg-album-meta ltr">tikwm · JPG</span>
+                      </div>
+                      <div class="tg-album-tile">
+                        <span class="tg-album-idx">03/10</span>
+                        <span class="tg-album-meta ltr">gallery-dl · webp→jpg</span>
+                      </div>
+                      <div class="tg-album-tile">
+                        <span class="tg-album-idx">04/10</span>
+                        <span class="tg-album-meta ltr">MediaGroup</span>
+                        <div class="tg-album-more ltr">+6</div>
+                      </div>
+                    </div>
+
+                    <div class="tg-bubble-body">
+                      <div style="font-size:0.82rem;color:var(--fg-muted);margin-bottom:4px;">ألبوم سريع من 10 صور (TikTok عبر <code>tikwm</code>، وInstagram / X / Pinterest عبر <code>gallery-dl</code> مع تحويل <code>webp</code> تلقائياً).</div>
+                      <div class="ltr" style="text-align:right;font-family:var(--font-mono);font-size:0.8rem;color:var(--fg-muted);">- @AtheerMediaBot - 1/10</div>
+                      <div class="atheer-quote">⸢ 🪶╎𝑨𝒕𝒉𝒆𝒆𝒓 ⸥</div>
+                      <span class="tg-time ltr">14:26</span>
+                    </div>
+                  </div>
+
+                  <div class="tg-audio-row">
+                    <div class="tg-audio-icon" aria-hidden="true">
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+                    </div>
+                    <div class="tg-audio-meta">
+                      <strong>الصوت المرافق للسلايدشو (يُرسل تلقائياً)</strong>
+                      <span class="ltr">tikwm_audio.mp3 · 00:48 · 1.2 MB</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- TAB 4: 12-Cell Progress Bar + Mandatory Subscription -->
+              <div id="panel-progress" class="tg-panel" role="tabpanel" aria-labelledby="tab-progress" data-tg-panel="progress">
+                <!-- Progress View -->
+                <div id="tab4-progress-view" class="tg-msg tg-msg-bot">
+                  <div class="tg-bubble">
+                    <div class="tg-bubble-body">
+                      <div class="atheer-frame-header">𓄲 ╏ 𝑨𝒕𝒉𝒆𝒆𝒓 :</div>
+                      <div class="atheer-border">⎔⋅• ━ ╼╃ ⌬〔 🪶 〕⌬ ╄╾ ━ •⋅⎔</div>
+
+                      <div style="margin-block:12px;">
+                        <div>◈ ↷ <strong id="demo-progress-stage">جـاري الـتـحـمـيـل.</strong></div>
+                        <div style="margin-top:10px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+                          <code id="demo-progress-bar" class="tg-progress-bar ltr">▰▰▰▰▰▱▱▱▱▱▱▱</code>
+                          <strong id="demo-progress-pct" class="mono">42%</strong>
+                        </div>
+                        <div id="demo-progress-detail" class="ltr" style="margin-top:6px;font-family:var(--font-mono);font-size:0.74rem;color:var(--fg-muted);text-align:right;">
+                          16x aria2c • 92.6 MB/s • 508 MB / 1.18 GB
+                        </div>
+                        <div style="margin-top:10px;">🎞️ <strong>مراجعة تقنية كاملة 4K60 — ملف كبير</strong></div>
+                        <div style="margin-top:6px;">⏳ <strong id="demo-progress-sub">جـاري الـتـحـمـيـل.</strong></div>
+                      </div>
+
+                      <div class="atheer-border">⎔⋅• ━ ╼╃ ⌬〔 🪶 〕⌬ ╄╾ ━ •⋅⎔</div>
+                      <div class="atheer-quote">⸢ 🪶╎𝑨𝒕𝒉𝒆𝒆𝒓 ⸥</div>
+                      <span class="tg-time ltr">14:28</span>
+                    </div>
+                  </div>
+
+                  <div class="tg-kbd">
+                    <div class="tg-kbd-row">
+                      <button type="button" class="tg-btn style-danger" data-tg-action="تم إلغاء الطلب وإخلاء مسار التحميل فوراً.">✖ إلغاء</button>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Mandatory Subscription View -->
+                <div id="tab4-sub-view" class="tg-msg tg-msg-bot" hidden>
+                  <div class="tg-bubble">
+                    <div class="tg-bubble-body">
+                      <div class="atheer-frame-header">𓄲 ╏ 𝑨𝒕𝒉𝒆𝒆𝒓 :</div>
+                      <div class="atheer-border">⎔⋅• ━ ╼╃ ⌬〔 🪶 〕⌬ ╄╾ ━ •⋅⎔</div>
+
+                      <div style="margin-block:14px;">
+                        ◈ ↷ <strong>لـبـدء اسـتـخـدام الـبـوت، يُـرجـى الانـضـمـام إلـى الـقـنـاة الـرسـمـيـة أولاً عـبـر الـزر أدنـاه 🔽</strong>
+                      </div>
+
+                      <div class="atheer-border">⎔⋅• ━ ╼╃ ⌬〔 🪶 〕⌬ ╄╾ ━ •⋅⎔</div>
+                      <div class="atheer-quote">⸢ 🪶╎𝑨𝒕𝒉𝒆𝒆𝒓 ⸥</div>
+                      <span class="tg-time ltr">14:29</span>
+                    </div>
+                  </div>
+
+                  <div class="tg-kbd">
+                    <div class="tg-kbd-row">
+                      <button type="button" class="tg-btn style-primary" data-tg-action="فتح رابط القناة الرسمية المحددة عبر /channel ...">✦ القناة الرسمية ✦</button>
+                    </div>
+                    <div class="tg-kbd-row">
+                      <button type="button" class="tg-btn style-success" data-tg-success data-tg-action="تم التحقق من اشتراكك بنجاح.">✦ تحققت من الاشتراك ✦</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Interactive Bottom Strip for Tab 4 Controls -->
+            <div class="demo-controls">
+              <div class="demo-controls-group">
+                <button type="button" class="mini-btn is-active" data-tab4-view="progress">عرض شريط التقدم (12 خانة)</button>
+                <button type="button" class="mini-btn" data-tab4-view="sub">عرض الاشتراك الإجباري</button>
+              </div>
+              <button type="button" id="demo-progress-replay" class="mini-btn">إعادة تشغيل المحاكاة ↻</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         SECTION 3: Speed Engine Architectural Breakdown
+         ==================================================================== -->
+    <section id="engine" class="section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="section-kicker">02 // هندسة الأداء القصوى</div>
+            <h2 class="section-title">كل طبقة مضبوطة لتفادي الاختناق</h2>
+            <p class="section-desc">
+              لا توجد وعود تسويقية — هذه هي الإعدادات والقرارات الهندسية الفعلية المبنية داخل صورة Docker وشفرة Rust لتصل إلى سرعات تتجاوز 90&nbsp;MB/s.
+            </p>
+          </div>
+        </div>
+
+        <div class="engine-grid">
+          <article class="engine-card span-7">
+            <div class="engine-card-head">
+              <h3>محرك التنزيل المتوازي وفك تشفير يوتيوب</h3>
+              <span class="pipe-badge is-blue ltr">aria2c + Deno JIT</span>
+            </div>
+            <p>بدلاً من التحميل بخط واحد بطيء، يفتح البوت قنوات اتصال متوازية ويزيل قيود الأداء من بيئة فك التشفير.</p>
+            <ul class="fact-list">
+              <li>
+                <span class="fact-code ltr">ARIA2_CONNECTIONS=16</span>
+                <span>تفعيل <code>aria2c</code> بـ 16 اتصالاً متوازياً لإشباع خطوط السيرفرات السحابية عالية السرعة.</span>
+              </li>
+              <li>
+                <span class="fact-code ltr">CONCURRENT_FRAGMENTS=16</span>
+                <span>جلب 16 جزءاً متوازياً لتدفقات HLS/DASH مع تجزئة <code>--http-chunk-size 10M</code> وكاش دائم لـ <code>yt-dlp</code>.</span>
+              </li>
+              <li>
+                <span class="fact-code ltr">Deno Full JIT</span>
+                <span>إزالة خيار <code>--jitless</code> من Deno لتسريع فك تشفير توقيعات يوتيوب وتقليص زمن الفحص الأولي.</span>
+              </li>
+            </ul>
+          </article>
+
+          <article class="engine-card span-5">
+            <div class="engine-card-head">
+              <h3>رفع حتى 2 GB بدون نسخ أو ترميز</h3>
+              <span class="pipe-badge is-green ltr">Shared Volume</span>
+            </div>
+            <p>السرعة الحقيقية ليست في التنزيل وحده، بل في تسليم الملف لتيليجرام بأقل استهلاك للمعالج والقرص.</p>
+            <ul class="fact-list">
+              <li>
+                <span class="fact-code ltr">TRANSCODE=never</span>
+                <span>تفضيل صيغ <code>H.264 / AAC</code> الجاهزة للتشغيل الفوري داخل تيليجرام بدون إعادة ترميز تستهلك الـ CPU.</span>
+              </li>
+              <li>
+                <span class="fact-code ltr">LOCAL_API_SHARED_FILES=true</span>
+                <span>تمرير مسار الملف من <code>/data/tmp</code> مباشرة إلى خادم <code>telegram-bot-api</code> المحلي دون ضخ 2&nbsp;GB عبر HTTP.</span>
+              </li>
+            </ul>
+          </article>
+
+          <article class="engine-card span-12">
+            <div class="engine-card-head">
+              <h3>التعامل الذكي مع المنصات والوسائط المتعددة</h3>
+              <span class="pipe-badge ltr">Multi-Extractor</span>
+            </div>
+            <div class="platform-matrix">
+              <div class="platform-box">
+                <strong><span>يوتيوب</span><code class="ltr" style="font-size:0.75rem;color:var(--gold);">yt-dlp</code></strong>
+                <span>بطاقة معاينة غنية بالصورة المصغرة والبيانات، مع اختيار الفيديو أو الصوت أو رسالة صوتية <code>OGG/Opus</code> حقيقية.</span>
+              </div>
+              <div class="platform-box">
+                <strong><span>تيك توك (فيديو + سلايدشو)</span><code class="ltr" style="font-size:0.75rem;color:var(--gold);">tikwm</code></strong>
+                <span>تحميل مباشر بدقة HD للفيديو، وإرسال السلايدشو كألبومات سريعة من 10 صور متبوعة بالصوت المرافق تلقائياً.</span>
+              </div>
+              <div class="platform-box">
+                <strong><span>إنستغرام / إكس / بينتريست</span><code class="ltr" style="font-size:0.75rem;color:var(--gold);">gallery-dl</code></strong>
+                <span>استخراج موثوق لمنشورات الصور المتعددة مع تحويل صور <code>webp</code> تلقائياً لضمان عرضها بوضوح داخل تيليجرام.</span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         SECTION 4: Instant Deploy (One-Line Installer + 3-Step Docker + .env)
+         ==================================================================== -->
+    <section id="deploy" class="section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="section-kicker">03 // التنصيب والتشغيل</div>
+            <h2 class="section-title">التنصيب الفوري بسطر واحد أو Docker</h2>
+            <p class="section-desc">
+              ابدأ مباشرة عبر المثبّت التلقائي الذي يتعرف على بيئتك (Docker أو لوحات مثل <code>atlair.gg</code>)، أو نفّذ خطوات Docker اليدوية الثلاثة أدناه.
+            </p>
+          </div>
+        </div>
+
+        <!-- Repeat Prominent One-Line Installer in Deploy Section -->
+        <div class="deploy-installer-wrap">
+          <div class="installer-card" data-installer-card>
+            <div class="installer-bar">
+              <div class="installer-tabs" role="tablist" aria-label="اختر وضع السكربت التلقائي">
+                <button type="button" class="inst-tab" role="tab" aria-selected="true" data-inst-mode="auto">التنصيب التلقائي الشامل</button>
+                <button type="button" class="inst-tab" role="tab" aria-selected="false" data-inst-mode="docker">وضع Docker (2 GB Local Bot API)</button>
+                <button type="button" class="inst-tab" role="tab" aria-selected="false" data-inst-mode="native">وضع السيرفرات واللوحات (atlair.gg / Native)</button>
+              </div>
+              <span class="pipe-badge is-green ltr">1-Line Setup</span>
+            </div>
+
+            <div class="installer-cmd-row">
+              <div class="installer-cmd-scroll ltr">
+                <code><span class="cmd-prompt">$</span><span data-inst-cmd>curl -fsSL https://raw.githubusercontent.com/Aetherdz/atheer-tg-media-bot/main/install.sh | bash</span></code>
+              </div>
+              <button
+                type="button"
+                class="copy-btn"
+                data-inst-copy
+                data-copy="curl -fsSL https://raw.githubusercontent.com/Aetherdz/atheer-tg-media-bot/main/install.sh | bash"
+                aria-label="نسخ أمر التنصيب المحدد"
+              >
+                <span class="copy-label">نسخ الأمر</span>
+              </button>
+            </div>
+
+            <div class="installer-note">
+              <span data-inst-note>يكتشف Docker أو لوحات الاستضافة مثل atlair.gg تلقائياً ويجهّز .env وجميع الأدوات.</span>
+              <span class="ltr" style="font-family:var(--font-mono);font-size:0.74rem;color:var(--fg-subtle);">--docker | --native</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Manual 3-Step Docker Quickstart + Interactive .env Copy -->
+        <div class="deploy-grid">
+          <div class="step-rail">
+            <div class="step-card">
+              <div class="step-top">
+                <span class="step-label"><span class="step-badge">1</span> استنساخ المستودع</span>
+                <button type="button" class="copy-btn" data-copy="git clone https://github.com/Aetherdz/atheer-tg-media-bot.git && cd atheer-tg-media-bot">
+                  <span class="copy-label">نسخ</span>
+                </button>
+              </div>
+              <div class="code-block ltr">
+                <pre>git clone https://github.com/Aetherdz/atheer-tg-media-bot.git &amp;&amp; cd atheer-tg-media-bot</pre>
+              </div>
+            </div>
+
+            <div class="step-card">
+              <div class="step-top">
+                <span class="step-label"><span class="step-badge">2</span> إنشاء ملف البيئة وتعبئة التوكن</span>
+                <button type="button" class="copy-btn" data-copy="cp .env.example .env && nano .env">
+                  <span class="copy-label">نسخ</span>
+                </button>
+              </div>
+              <div class="code-block ltr">
+                <pre>cp .env.example .env &amp;&amp; nano .env</pre>
+              </div>
+            </div>
+
+            <div class="step-card">
+              <div class="step-top">
+                <span class="step-label"><span class="step-badge">3</span> بناء وتشغيل البوت وخادم Local Bot API</span>
+                <button type="button" class="copy-btn" data-copy="docker compose up -d --build && docker compose logs -f bot">
+                  <span class="copy-label">نسخ</span>
+                </button>
+              </div>
+              <div class="code-block ltr">
+                <pre>docker compose up -d --build &amp;&amp; docker compose logs -f bot</pre>
+              </div>
+            </div>
+          </div>
+
+          <!-- Ready-to-copy .env Starter -->
+          <div class="env-card">
+            <div class="env-card-head">
+              <span class="env-filename ltr">.env (نموذج جاهز للنسخ)</span>
+              <button type="button" class="copy-btn" data-copy-target="env-starter-snippet">
+                <span class="copy-label">نسخ .env</span>
+              </button>
+            </div>
+            <div class="code-block ltr">
+              <pre id="env-starter-snippet"><span class="c-comment"># التوكن وبيانات my.telegram.org لرفع حتى 2 GB</span>
+<span class="c-key">BOT_TOKEN</span>=<span class="c-val">123456:ABC-your-bot-token</span>
+<span class="c-key">TELEGRAM_API_ID</span>=<span class="c-val">12345678</span>
+<span class="c-key">TELEGRAM_API_HASH</span>=<span class="c-val">your_api_hash_here</span>
+
+<span class="c-comment"># الإدارة والاشتراك الإجباري (اختياري)</span>
+<span class="c-key">ADMIN_USERS</span>=<span class="c-val">123456789</span>
+<span class="c-key">REQUIRED_CHANNEL</span>=<span class="c-val">@your_channel</span>
+
+<span class="c-comment"># السرعة القصوى والجودة الافتراضية</span>
+<span class="c-key">USE_ARIA2</span>=<span class="c-val">true</span>
+<span class="c-key">ARIA2_CONNECTIONS</span>=<span class="c-val">16</span>
+<span class="c-key">CONCURRENT_FRAGMENTS</span>=<span class="c-val">16</span>
+<span class="c-key">TRANSCODE</span>=<span class="c-val">never</span>
+<span class="c-key">HD_HEIGHT</span>=<span class="c-val">720</span>
+<span class="c-key">MAX_HEIGHT</span>=<span class="c-val">2160</span></pre>
+            </div>
+          </div>
+        </div>
+
+        <!-- Clean .env Variables Table -->
+        <div class="table-wrap">
+          <table class="env-table">
+            <thead>
+              <tr>
+                <th>المتغير</th>
+                <th>الحالة</th>
+                <th>القيمة الافتراضية</th>
+                <th>الوظيفة</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code class="ltr">BOT_TOKEN</code></td>
+                <td><span class="pill-req">مطلوب</span></td>
+                <td>—</td>
+                <td>توكن البوت المستخرج من <code>@BotFather</code>.</td>
+              </tr>
+              <tr>
+                <td><code class="ltr">TELEGRAM_API_ID</code></td>
+                <td><span class="pill-req">لـ Docker 2 GB</span></td>
+                <td>—</td>
+                <td>معرّف تطبيق تيليجرام من <code>my.telegram.org/apps</code> لتشغيل خادم <code>telegram-bot-api</code> المحلي.</td>
+              </tr>
+              <tr>
+                <td><code class="ltr">TELEGRAM_API_HASH</code></td>
+                <td><span class="pill-req">لـ Docker 2 GB</span></td>
+                <td>—</td>
+                <td>المفتاح السري المصاحب لـ <code>TELEGRAM_API_ID</code> لتفعيل الرفع حتى 2&nbsp;GB.</td>
+              </tr>
+              <tr>
+                <td><code class="ltr">ADMIN_USERS</code></td>
+                <td><span class="pill-opt">مستحسن</span></td>
+                <td>فارغ</td>
+                <td>معرّفات المالكين/المشرفين (مفصولة بفاصلة) للوصول لأوامر <code>/stats</code> و<code>/channel</code> و<code>/broadcast</code>.</td>
+              </tr>
+              <tr>
+                <td><code class="ltr">REQUIRED_CHANNEL</code></td>
+                <td><span class="pill-opt">اختياري</span></td>
+                <td>فارغ</td>
+                <td>معرّف قناة الاشتراك الإجباري (<code>@username</code> أو <code>-100...</code>)، ويمكن تغييره أو تعطيله لحظياً بأمر <code>/channel</code>.</td>
+              </tr>
+              <tr>
+                <td><code class="ltr">HD_HEIGHT</code></td>
+                <td><span class="pill-opt">اختياري</span></td>
+                <td><code class="ltr">720</code></td>
+                <td>الدقة المفضلة للتحميل السريع التلقائي لمنصات تيك توك وإنستغرام وإكس.</td>
+              </tr>
+              <tr>
+                <td><code class="ltr">MAX_HEIGHT</code></td>
+                <td><span class="pill-opt">اختياري</span></td>
+                <td><code class="ltr">2160</code></td>
+                <td>الحد الأقصى للدقة عند طلب «تحميل باعلى دقه HD.» (حتى 4K).</td>
+              </tr>
+              <tr>
+                <td><code class="ltr">USE_ARIA2</code></td>
+                <td><span class="pill-opt">اختياري</span></td>
+                <td><code class="ltr">true</code></td>
+                <td>تفعيل محرك <code>aria2c</code> بـ 16 اتصالاً متوازياً لتسريع نقل ملفات HTTP/HTTPS.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         SECTION 5: Admin Commands Reference
+         ==================================================================== -->
+    <section id="admin" class="section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="section-kicker">04 // التحكم والإدارة اللحظية</div>
+            <h2 class="section-title">دليل أوامر الإدارة</h2>
+            <p class="section-desc">
+              متاحة للمعرّفات المضافة في <code>ADMIN_USERS</code> مباشرة من داخل محادثة البوت دون الحاجة لإعادة تشغيل الحاوية.
+            </p>
+          </div>
+        </div>
+
+        <div class="admin-grid">
+          <div class="cmd-card is-wide">
+            <div class="cmd-top">
+              <code class="cmd-syntax ltr">/channel @username [url] [الاسم]</code>
+              <button type="button" class="copy-btn" data-copy="/channel @your_channel https://t.me/your_channel ✦ القناة الرسمية ✦">
+                <span class="copy-label">نسخ مثال</span>
+              </button>
+            </div>
+            <p>تفعيل أو تحديث قناة الاشتراك الإجباري لحظياً، مع إمكانية تخصيص رابط الدعوة (للقنوات الخاصة) ونص الزر الأزرق الذي يظهر للمستخدمين.</p>
+          </div>
+
+          <div class="cmd-card">
+            <div class="cmd-top">
+              <code class="cmd-syntax ltr">/channel off</code>
+              <button type="button" class="copy-btn" data-copy="/channel off">
+                <span class="copy-label">نسخ</span>
+              </button>
+            </div>
+            <p>إيقاف التحقق من الاشتراك الإجباري فوراً وفتح الاستخدام المباشر للجميع.</p>
+          </div>
+
+          <div class="cmd-card">
+            <div class="cmd-top">
+              <code class="cmd-syntax ltr">/stats</code>
+              <button type="button" class="copy-btn" data-copy="/stats">
+                <span class="copy-label">نسخ</span>
+              </button>
+            </div>
+            <p>عرض إحصائيات البوت الفورية: المستخدمين، المهام النشطة، حجم الكاش، وحالة الذاكرة والقرص.</p>
+          </div>
+
+          <div class="cmd-card">
+            <div class="cmd-top">
+              <code class="cmd-syntax ltr">/cleancache</code>
+              <button type="button" class="copy-btn" data-copy="/cleancache">
+                <span class="copy-label">نسخ</span>
+              </button>
+            </div>
+            <p>تنظيف ذاكرة التخزين المؤقت لـ <code>file_id</code> والملفات المؤقتة عند الحاجة لتحرير المساحة أو تحديث الملفات.</p>
+          </div>
+
+          <div class="cmd-card">
+            <div class="cmd-top">
+              <code class="cmd-syntax ltr">/broadcast</code>
+              <button type="button" class="copy-btn" data-copy="/broadcast">
+                <span class="copy-label">نسخ</span>
+              </button>
+            </div>
+            <p>إرسال رسالة إذاعة جماعية إلى مستخدمي البوت مع التحكم الآمن في معدل الإرسال.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-mark">
+        <span>⸢ 🪶╎𝑨𝒕𝒉𝒆𝒆𝒓 ⸥</span>
+      </div>
+
+      <div>
+        مبني بلغة Rust ومفتوح المصدر برخصة MIT — تطوير موسّع على أساس <a href="https://github.com/antlis/tg-media-bot" target="_blank" rel="noopener noreferrer" style="text-decoration:underline;text-underline-offset:3px;">antlis/tg-media-bot</a>.
+      </div>
+
+      <div class="footer-links">
+        <a href="https://github.com/Aetherdz/atheer-tg-media-bot" target="_blank" rel="noopener noreferrer">المستودع على GitHub</a>
+        <a href="https://github.com/Aetherdz/atheer-tg-media-bot/issues" target="_blank" rel="noopener noreferrer">الإبلاغ عن مشكلة</a>
+        <a href="#top">العودة للأعلى ↑</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="./app.js" defer></script>
+</body>
+</html>

@@ -38,6 +38,11 @@
 
 يعمل المثبّت تلقائيا على كل من **سيرفرات Docker** (مع Local Bot API حتى 2 GB) و**لوحات الاستضافة بدون Docker** مثل **`atlair.gg`** (يجهز البيئة و`yt-dlp` و`gallery-dl` ويبني البوت ويضبط `.env` و`start.sh` بالكامل):
 
+> **مهم بشأن حد الرفع:** وضع `--native` يستخدم Telegram Bot API العام، وحده المعتاد 50 MB للملف. رفع الملفات الكبيرة، حتى حد 2000 MB المعلن لـ Telegram Local Bot API، يتطلب Docker Compose مع خدمة `telegram-bot-api` عاملة وتعبئة `TELEGRAM_API_ID` و`TELEGRAM_API_HASH`؛ هذا غير متاح في تثبيت `--native`/لوحات الاستضافة. يعتمد الحجم الفعلي أيضا على حدود Telegram والمساحة الحرة وإعدادات الخادم.
+### YouTube: sign-in / bot challenge
+
+YouTube may reject server-side yt-dlp requests with `Sign in to confirm you're not a bot`. This is a YouTube-side restriction, not a guaranteed bypass: retry later, update yt-dlp, or configure a valid `cookies.txt` exported from a YouTube session you control. On a native install, put it at `~/atheer-tg-media-bot/cookies/cookies.txt` (or set `COOKIES_FILE` in `.env` to its absolute path). With the provided Docker Compose setup, put it at `cookies/cookies.txt` beside `docker-compose.yml`; Compose mounts that folder and sets the in-container path to `/cookies/cookies.txt`. Restart the bot after adding/changing the file. Keep it private (`chmod 600`), never commit or send it to anyone, and rotate/revoke the session if it is exposed. Cookies can expire and may not resolve every restriction. Do not use another person's session.
+
 ```bash
 curl -fsSL https://raw.githubusercontent.com/Aetherdz/atheer-tg-media-bot/main/install.sh | bash
 ```

@@ -116,6 +116,29 @@ struct ChatMember {
     is_member: bool,
 }
 
+impl ChatMember {
+    fn is_member(&self) -> bool {
+        matches!(self.status.as_str(), "creator" | "administrator" | "member")
+            || (self.status == "restricted" && self.is_member)
+    }
+}
+
+#[cfg(test)]
+mod membership_tests {
+    use super::ChatMember;
+
+    #[test]
+    fn membership_statuses_are_checked_strictly() {
+        for status in ["creator", "administrator", "member"] {
+            assert!(ChatMember { status: status.into(), is_member: false }.is_member());
+        }
+        assert!(ChatMember { status: "restricted".into(), is_member: true }.is_member());
+        for status in ["left", "kicked", "restricted"] {
+            assert!(!ChatMember { status: status.into(), is_member: false }.is_member());
+        }
+    }
+}
+
 #[derive(Deserialize, Debug)]
 pub struct Message {
     pub message_id: i64,
@@ -307,8 +330,7 @@ impl Bot {
                 SHORT_TIMEOUT,
             )
             .await?;
-        Ok(matches!(member.status.as_str(), "creator" | "administrator" | "member")
-            || (member.status == "restricted" && member.is_member))
+        Ok(member.is_member())
     }
 
     /// Long-poll for updates. Returns `(next_offset, updates)`; updates that

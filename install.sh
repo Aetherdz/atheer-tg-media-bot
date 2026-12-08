@@ -20,7 +20,7 @@ Usage:
 
 Options:
   --docker   Force Docker Compose setup (recommended, supports 2 GB Local Bot API)
-  --native   Force bare-metal / container panel setup (no Docker required, e.g. atlair.gg panels)
+  --native   Force bare-metal / container panel setup (standard Telegram API upload limit)
   --dir=PATH Custom installation directory (default: ~/atheer-tg-media-bot)
 USAGE
       exit 0
@@ -181,8 +181,42 @@ fi
 info "Setting up native runtime dependencies (Python venv + yt-dlp + gallery-dl + Rust build)..."
 
 if need_cmd apt-get && [ "$(id -u)" -eq 0 ]; then
-  apt-get update -qq
-  apt-get install -y -qq --no-install-recommends curl ca-certificates ffmpeg aria2 python3 python3-venv python3-pip build-essential pkg-config >/dev/null || true
+  # A mirror rollover can leave package indexes pointing at files already
+  # removed (404). Refresh once after a failed install, and never hide update
+  # errors or continue with a partially installed runtime.
+  apt_update() {
+    apt-get update -qq || {
+      warn "apt-get update failed; retrying once after a short delay..."
+      sleep 3
+      apt-get update -qq
+    }
+  }
+  apt_install() {
+    local attempt
+    for attempt in 1 2; do
+      if apt-get install -y -qq --no-install-recommends "$@"; then return 0; fi
+      [ "$attempt" -eq 2 ] || {
+        warn "apt package install failed (possibly stale mirror indexes); refreshing indexes before retry..."
+        apt_update || return 1
+      }
+    done
+    return 1
+  }
+  apt_update || { err "apt-get update failed after retry; check Ubuntu mirrors/network and rerun."; exit 1; }
+  apt_install curl ca-certificates ffmpeg aria2 python3 python3-pip build-essential pkg-config || {
+    err "Could not install required native packages. Check apt sources/network and rerun."
+    exit 1
+  }
+  # Ubuntu's python3-venv package is versioned on some releases (for example
+  # python3.12-venv). Install the package matching the discovered interpreter.
+  PYTHON_MINOR="$(python3 -c 'import sys; print(\"{}.{}\".format(sys.version_info.major, sys.version_info.minor))' 2>/dev/null)" || {
+    err "python3 is installed but could not report its version."; exit 1;
+  }
+  if ! python3 -m venv --help >/dev/null 2>&1 || ! python3 -c 'import ensurepip' >/dev/null 2>&1; then
+    apt_install "python${PYTHON_MINOR}-venv" python3-venv || {
+      err "Could not install the venv/ensurepip package for Python $PYTHON_MINOR."; exit 1;
+    }
+  fi
 fi
 
 if ! need_cmd python3; then
@@ -190,11 +224,24 @@ if ! need_cmd python3; then
   exit 1
 fi
 
-if [ ! -d "$INSTALL_DIR/.venv" ]; then
-  python3 -m venv "$INSTALL_DIR/.venv"
+if [ -d "$INSTALL_DIR/.venv" ] && [ ! -x "$INSTALL_DIR/.venv/bin/python" ]; then
+  warn "Existing .venv is incomplete; recreating this installer-managed environment."
+  rm -rf -- "$INSTALL_DIR/.venv"
 fi
-"$INSTALL_DIR/.venv/bin/pip" install --quiet --upgrade pip
-"$INSTALL_DIR/.venv/bin/pip" install --quiet --upgrade "yt-dlp[default]" gallery-dl
+if [ ! -d "$INSTALL_DIR/.venv" ]; then
+  python3 -m venv "$INSTALL_DIR/.venv" || {
+    err "Could not create Python virtual environment. Install the matching python3-venv package and rerun."; exit 1;
+  }
+fi
+"$INSTALL_DIR/.venv/bin/python" -m ensurepip --upgrade >/dev/null 2>&1 || {
+  err "The Python virtual environment has no working ensurepip. Install python3-venv matching your Python interpreter, remove $INSTALL_DIR/.venv, and rerun."; exit 1;
+}
+"$INSTALL_DIR/.venv/bin/python" -m pip install --quiet --upgrade pip || {
+  err "Could not install/upgrade pip in $INSTALL_DIR/.venv."; exit 1;
+}
+"$INSTALL_DIR/.venv/bin/python" -m pip install --quiet --upgrade "yt-dlp[default]" gallery-dl || {
+  err "Could not install yt-dlp/gallery-dl. Check Python package index access and rerun."; exit 1;
+}
 ok "Installed yt-dlp + gallery-dl in $INSTALL_DIR/.venv"
 
 if ! need_cmd cargo; then

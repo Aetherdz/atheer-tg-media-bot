@@ -427,7 +427,8 @@ impl App {
             }
             Err(e) => {
                 log::error!("mandatory channel check failed (ensure bot is admin in {channel}): {e}");
-                true
+                // Fail closed: an unavailable Bot API check must never grant access.
+                false
             }
         }
     }

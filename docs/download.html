@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>التحميل والتنصيب — 𝑨𝒕𝒉𝒆𝒆𝒓 TG Media Bot</title>
+  <meta name="description" content="حمّل ونصّب بوت 𝑨𝒕𝒉𝒆𝒆𝒓 بسطر واحد على atlair.gg أو VPS مع Docker (2 GB)، وولّد ملف .env الجاهز محلياً داخل متصفحك بخصوصية كاملة.">
+  <meta name="theme-color" content="#090b0f">
+  <link rel="canonical" href="https://aetherdz.github.io/atheer-tg-media-bot/download.html">
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg">
+
+  <!-- Open Graph / Twitter -->
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ar_AR">
+  <meta property="og:title" content="التحميل والتنصيب — 𝑨𝒕𝒉𝒆𝒆𝒓 TG Media Bot">
+  <meta property="og:description" content="مثبّت سطر واحد، مولّد .env محلي بالكامل، وأدلة تشغيل atlair.gg وDocker وRust لبوت 𝑨𝒕𝒉𝒆𝒆𝒓.">
+  <meta property="og:url" content="https://aetherdz.github.io/atheer-tg-media-bot/download.html">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="التحميل والتنصيب — 𝑨𝒕𝒉𝒆𝒆𝒓 TG Media Bot">
+  <meta name="twitter:description" content="تنزيل سكربت التنصيب ومولّد .env محلي لبوت تيليجرام 𝑨𝒕𝒉𝒆𝒆𝒓 بلغة Rust.">
+
+  <!-- Typography: IBM Plex Sans Arabic + JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="./index.html" class="brand" aria-label="𝑨𝒕𝒉𝒆𝒆𝒓 الصفحة الرئيسية">
+        <img src="./favicon.svg" alt="" width="34" height="34" class="brand-mark">
+        <span class="brand-text">
+          <span class="brand-name">𝑨𝒕𝒉𝒆𝒆𝒓</span>
+          <span class="brand-sub ltr">tg-media-bot · Rust</span>
+        </span>
+      </a>
+
+      <nav aria-label="التنقل الرئيسي">
+        <ul class="nav-links">
+          <li><a href="./index.html">الرئيسية</a></li>
+          <li><a href="./download.html" class="is-active" aria-current="page">التحميل والتنصيب</a></li>
+          <li><a href="#env-generator">مولّد .env</a></li>
+          <li><a href="#guides">أدلة التشغيل</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <a href="https://github.com/Aetherdz/atheer-tg-media-bot" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm btn-desktop">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.09 3.29 9.4 7.86 10.92.58.11.79-.25.79-.55v-1.94c-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.47.11-3.06 0 0 .97-.31 3.18 1.18a11.04 11.04 0 0 1 5.79 0c2.21-1.49 3.18-1.18 3.18-1.18.63 1.59.23 2.77.11 3.06.74.81 1.19 1.84 1.19 3.1 0 4.42-2.7 5.39-5.27 5.68.42.36.79 1.07.79 2.15v3.19c0 .31.21.67.8.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>
+          <span>GitHub</span>
+        </a>
+        <a href="#env-generator" class="btn btn-primary btn-sm">توليد .env</a>
+        <button id="menu-toggle" class="menu-toggle" type="button" aria-label="فتح القائمة" aria-expanded="false" aria-controls="mobile-drawer">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <div id="mobile-drawer" class="mobile-drawer">
+      <nav aria-label="قائمة الجوال">
+        <a href="./index.html">الرئيسية</a>
+        <a href="./download.html" class="is-active" aria-current="page">التحميل والتنصيب</a>
+        <a href="#env-generator">مولّد ملف .env التفاعلي</a>
+        <a href="#guides">أدلة التشغيل (atlair.gg · Docker · Rust)</a>
+        <a href="https://github.com/Aetherdz/atheer-tg-media-bot" target="_blank" rel="noopener noreferrer">المستودع على GitHub ↗</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- ====================================================================
+         SECTION 1: Hero Download Card + 1-Click Installer Switcher
+         ==================================================================== -->
+    <section class="hero dl-hero">
+      <div class="container">
+        <div class="dl-hero-card">
+          <div class="hero-meta">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span>Rust · install.sh · Docker 2 GB &amp; Native</span>
+          </div>
+
+          <div class="dl-hero-head">
+            <h1>مركز التحميل والتنصيب السريع — <span class="atheer-script">𝑨𝒕𝒉𝒆𝒆𝒓</span></h1>
+            <p>
+              نزّل سكربت التنصيب المباشر أو انسخ أمر التثبيت المناسب لبيئتك (لوحات بدون Docker مثل <code>atlair.gg</code> أو سيرفر VPS بـ Docker)، ثم جهّز ملف <code>.env</code> في ثوانٍ.
+            </p>
+          </div>
+
+          <!-- Direct Download Buttons -->
+          <div class="dl-actions">
+            <a
+              href="https://raw.githubusercontent.com/Aetherdz/atheer-tg-media-bot/main/install.sh"
+              download="install.sh"
+              class="btn btn-primary"
+            >
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0-4.5-4.5M12 15l4.5-4.5M4 19h16"/></svg>
+              <span>تنزيل سكربت التنصيب (install.sh)</span>
+            </a>
+
+            <a
+              href="https://github.com/Aetherdz/atheer-tg-media-bot/archive/refs/heads/main.zip"
+              class="btn btn-gold"
+            >
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              <span>تنزيل الكود المصدري (ZIP)</span>
+            </a>
+
+            <a
+              href="https://github.com/Aetherdz/atheer-tg-media-bot"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn-secondary"
+            >
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.09 3.29 9.4 7.86 10.92.58.11.79-.25.79-.55v-1.94c-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.47.11-3.06 0 0 .97-.31 3.18 1.18a11.04 11.04 0 0 1 5.79 0c2.21-1.49 3.18-1.18 3.18-1.18.63 1.59.23 2.77.11 3.06.74.81 1.19 1.84 1.19 3.1 0 4.42-2.7 5.39-5.27 5.68.42.36.79 1.07.79 2.15v3.19c0 .31.21.67.8.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>
+              <span>مستودع GitHub ↗</span>
+            </a>
+          </div>
+
+          <!-- 1-Click Copy One-Line Installer Switcher -->
+          <div class="installer-card" data-installer-card>
+            <div class="installer-bar">
+              <div class="installer-tabs" role="tablist" aria-label="اختيار أمر التنصيب السريع">
+                <button type="button" class="inst-tab" role="tab" aria-selected="true" data-inst-mode="auto">تلقائي شامل</button>
+                <button type="button" class="inst-tab" role="tab" aria-selected="false" data-inst-mode="native">atlair.gg / لوحات بدون Docker</button>
+                <button type="button" class="inst-tab" role="tab" aria-selected="false" data-inst-mode="docker">VPS Docker (2 GB)</button>
+              </div>
+              <span class="pipe-badge is-green ltr">1-Click Copy</span>
+            </div>
+
+            <div class="installer-cmd-row">
+              <div class="installer-cmd-scroll ltr">
+                <code><span class="cmd-prompt">$</span><span data-inst-cmd>curl -fsSL https://raw.githubusercontent.com/Aetherdz/atheer-tg-media-bot/main/install.sh | bash</span></code>
+              </div>
+              <button
+                type="button"
+                class="copy-btn"
+                data-inst-copy
+                data-copy="curl -fsSL https://raw.githubusercontent.com/Aetherdz/atheer-tg-media-bot/main/install.sh | bash"
+                aria-label="نسخ أمر التنصيب"
+              >
+                <span class="copy-label">نسخ الأمر</span>
+              </button>
+            </div>
+
+            <div class="installer-note">
+              <span data-inst-note>يكتشف Docker أو لوحات الاستضافة مثل atlair.gg تلقائياً ويجهّز .env وجميع الأدوات.</span>
+              <span class="ltr mono" style="font-size:0.74rem;color:var(--fg-subtle);">install.sh</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         SECTION 2: Interactive .env Generator (100% Client-Side)
+         ==================================================================== -->
+    <section id="env-generator" class="section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="section-kicker">01 // مولّد إعدادات .env التفاعلي</div>
+            <h2 class="section-title">جهّز ملف <code class="ltr">.env</code> الخاص بك فوراً</h2>
+            <p class="section-desc">
+              أدخل توكن البوت وإعداداتك لتوليد ملف بيئة نظيف وجاهز للنسخ أو التنزيل المباشر دون أخطاء تنسيق.
+            </p>
+          </div>
+          <div class="privacy-badge" role="note">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+            <span>يعمل محليا في متصفحك فقط — لا يتم إرسال أي بيانات لأي سيرفر</span>
+          </div>
+        </div>
+
+        <div class="env-builder-grid">
+          <!-- Form Column -->
+          <form id="env-builder-form" class="env-form-card" autocomplete="off" novalidate>
+            <div class="form-section-title">
+              <span>البيانات الأساسية والإدارة</span>
+              <span class="ltr mono" style="font-size:0.73rem;color:var(--fg-subtle);">Core</span>
+            </div>
+
+            <div class="field">
+              <label for="f-bot-token" class="field-label">
+                <span>توكن البوت من <code class="ltr">@BotFather</code></span>
+                <code class="ltr">BOT_TOKEN</code>
+              </label>
+              <input id="f-bot-token" type="text" class="field-input ltr" placeholder="123456789:ABC..." spellcheck="false">
+            </div>
+
+            <div class="field">
+              <label for="f-admin-users" class="field-label">
+                <span>معرّف حسابك الأدمن</span>
+                <code class="ltr">ADMIN_USERS</code>
+              </label>
+              <input id="f-admin-users" type="text" class="field-input ltr" placeholder="123456789" spellcheck="false">
+              <span class="field-hint">يفصل بين أكثر من مشرف بفاصلة مثل <code class="ltr">123456789,987654321</code> للوصول لأوامر <code>/channel</code> و<code>/stats</code>.</span>
+            </div>
+
+            <div class="form-section-title">
+              <span>Local Bot API (اختياري لرفع حتى 2 GB)</span>
+              <span class="ltr mono" style="font-size:0.73rem;color:var(--fg-subtle);">Docker Only</span>
+            </div>
+
+            <div class="form-grid-2">
+              <div class="field">
+                <label for="f-api-id" class="field-label">
+                  <span>API ID</span>
+                  <code class="ltr">TELEGRAM_API_ID</code>
+                </label>
+                <input id="f-api-id" type="text" class="field-input ltr" placeholder="12345678" spellcheck="false">
+              </div>
+              <div class="field">
+                <label for="f-api-hash" class="field-label">
+                  <span>API Hash</span>
+                  <code class="ltr">TELEGRAM_API_HASH</code>
+                </label>
+                <input id="f-api-hash" type="text" class="field-input ltr" placeholder="a1b2c3d4e5f6..." spellcheck="false">
+              </div>
+            </div>
+
+            <div class="form-section-title">
+              <span>الاشتراك الإجباري (اختياري)</span>
+              <span class="ltr mono" style="font-size:0.73rem;color:var(--fg-subtle);">/channel</span>
+            </div>
+
+            <div class="field">
+              <label for="f-req-channel" class="field-label">
+                <span>معرّف القناة أو ID</span>
+                <code class="ltr">REQUIRED_CHANNEL</code>
+              </label>
+              <input id="f-req-channel" type="text" class="field-input ltr" placeholder="@channel" spellcheck="false">
+            </div>
+
+            <div class="form-grid-2">
+              <div class="field">
+                <label for="f-req-channel-name" class="field-label">
+                  <span>اسم زر القناة</span>
+                  <code class="ltr">REQUIRED_CHANNEL_NAME</code>
+                </label>
+                <input id="f-req-channel-name" type="text" class="field-input" placeholder="✦ القناة الرسمية ✦">
+              </div>
+              <div class="field">
+                <label for="f-req-channel-url" class="field-label">
+                  <span>رابط القناة</span>
+                  <code class="ltr">REQUIRED_CHANNEL_URL</code>
+                </label>
+                <input id="f-req-channel-url" type="url" class="field-input ltr" placeholder="https://t.me/channel" spellcheck="false">
+              </div>
+            </div>
+
+            <div class="form-section-title">
+              <span>السرعة والجودة</span>
+              <span class="ltr mono" style="font-size:0.73rem;color:var(--fg-subtle);">Performance</span>
+            </div>
+
+            <div class="field">
+              <label for="f-hd-height" class="field-label">
+                <span>دقة التحميل التلقائي السريع</span>
+                <code class="ltr">HD_HEIGHT</code>
+              </label>
+              <select id="f-hd-height" class="field-select">
+                <option value="720" selected>720p — الأسرع (موصى به)</option>
+                <option value="1080">1080p — دقة أعلى</option>
+              </select>
+            </div>
+
+            <label class="toggle-row" for="f-use-aria2">
+              <span class="toggle-meta">
+                <strong>تفعيل محرك التسريع <code class="ltr">USE_ARIA2</code></strong>
+                <span>مفعّل افتراضيا (<code class="ltr">true</code>) — 16 اتصال متوازي لسحب الملفات بأقصى سرعة.</span>
+              </span>
+              <span class="toggle-switch">
+                <input id="f-use-aria2" type="checkbox" checked>
+                <span class="toggle-track" aria-hidden="true"></span>
+              </span>
+            </label>
+
+            <div class="env-form-foot">
+              <span>يتم تحديث المعاينة تلقائياً مع كل تعديل.</span>
+              <button type="button" id="btn-reset-env" class="mini-btn">إعادة القيم الافتراضية</button>
+            </div>
+          </form>
+
+          <!-- Live Generated .env Output -->
+          <div class="env-card env-output-sticky" aria-live="polite">
+            <div class="env-card-head">
+              <span class="env-filename ltr">.env (معاينة حية)</span>
+              <div class="env-actions">
+                <button type="button" id="btn-copy-env" class="copy-btn">
+                  <span class="copy-label">نسخ .env</span>
+                </button>
+                <button type="button" id="btn-download-env" class="btn btn-primary btn-sm">
+                  <span class="copy-label">تنزيل ملف .env</span>
+                </button>
+              </div>
+            </div>
+            <div class="code-block ltr">
+              <pre id="env-live-preview"></pre>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         SECTION 3: 3 Clean Platform Guides (Tabs)
+         ==================================================================== -->
+    <section id="guides" class="section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="section-kicker">02 // أدلة التشغيل حسب بيئتك</div>
+            <h2 class="section-title">اختر طريقة التشغيل المناسبة لسيرفرك</h2>
+            <p class="section-desc">
+              سواء كنت تستخدم لوحة استضافة بدون Docker أو خادم VPS كامل أو تفضّل البناء اليدوي عبر Rust.
+            </p>
+          </div>
+        </div>
+
+        <div class="guide-tabs" role="tablist" aria-label="أدلة التشغيل حسب المنصة">
+          <button type="button" class="guide-tab" role="tab" id="gtab-native" aria-selected="true" aria-controls="gpanel-native" data-guide-tab="native">
+            <span>دليل atlair.gg واللوحات (Native)</span>
+          </button>
+          <button type="button" class="guide-tab" role="tab" id="gtab-docker" aria-selected="false" aria-controls="gpanel-docker" data-guide-tab="docker" tabindex="-1">
+            <span>دليل VPS مع Docker (2 GB)</span>
+          </button>
+          <button type="button" class="guide-tab" role="tab" id="gtab-rust" aria-selected="false" aria-controls="gpanel-rust" data-guide-tab="rust" tabindex="-1">
+            <span>دليل البناء اليدوي (Rust)</span>
+          </button>
+        </div>
+
+        <!-- Guide 1: atlair.gg & Native Panels -->
+        <div id="gpanel-native" class="guide-panel is-active" role="tabpanel" aria-labelledby="gtab-native" data-guide-panel="native">
+          <div class="guide-panel-head">
+            <h3>التشغيل المباشر على <code class="ltr">atlair.gg</code> واللوحات بدون Docker</h3>
+            <span class="pipe-badge is-blue ltr">Native · No Docker</span>
+          </div>
+
+          <div class="guide-steps">
+            <div class="step-card">
+              <div class="step-top">
+                <span class="step-label"><span class="step-badge">1</span> نفّذ الأمر السريع لتثبيت البوت والأدوات المساعدة</span>
+                <button type="button" class="copy-btn" data-copy="curl -fsSL https://raw.githubusercontent.com/Aetherdz/atheer-tg-media-bot/main/install.sh | bash -s -- --native">
+                  <span class="copy-label">نسخ</span>
+                </button>
+              </div>
+              <div class="code-block ltr">
+                <pre>curl -fsSL https://raw.githubusercontent.com/Aetherdz/atheer-tg-media-bot/main/install.sh | bash -s -- --native</pre>
+              </div>
+            </div>
+
+            <div class="step-card">
+              <div class="step-top">
+                <span class="step-label"><span class="step-badge">2</span> أمر التشغيل داخل اللوحة أو الـ Startup Command</span>
+                <button type="button" class="copy-btn" data-copy="bash ~/atheer-tg-media-bot/start.sh">
+                  <span class="copy-label">نسخ</span>
+                </button>
+              </div>
+              <div class="code-block ltr">
+                <pre>bash ~/atheer-tg-media-bot/start.sh</pre>
+              </div>
+            </div>
+          </div>
+
+          <div class="guide-tip">
+            <strong>نصيحة الاشتراك الإجباري:</strong> بعد تشغيل البوت، يمكنك تثبيت أو تغيير قناة الاشتراك الإجباري في أي لحظة مباشرة من داخل المحادثة دون تعديل الملفات أو إعادة التشغيل عبر الأمر:
+            <code class="ltr">/channel @your_channel https://t.me/your_channel ✦ القناة الرسمية ✦</code>
+            أو تعطيله فوراً عبر <code class="ltr">/channel off</code>.
+          </div>
+        </div>
+
+        <!-- Guide 2: VPS with Docker (2 GB) -->
+        <div id="gpanel-docker" class="guide-panel" role="tabpanel" aria-labelledby="gtab-docker" data-guide-panel="docker">
+          <div class="guide-panel-head">
+            <h3>تشغيل VPS كامل مع <code class="ltr">Docker</code> وخادم Local Bot API (حتى 2 GB)</h3>
+            <span class="pipe-badge is-green ltr">2 GB Shared Volume</span>
+          </div>
+
+          <div class="guide-steps">
+            <div class="step-card">
+              <div class="step-top">
+                <span class="step-label"><span class="step-badge">1</span> التنصيب التلقائي بوضع Docker (أو استنساخ المستودع ووضع ملف .env)</span>
+                <button type="button" class="copy-btn" data-copy="curl -fsSL https://raw.githubusercontent.com/Aetherdz/atheer-tg-media-bot/main/install.sh | bash -s -- --docker">
+                  <span class="copy-label">نسخ</span>
+                </button>
+              </div>
+              <div class="code-block ltr">
+                <pre>curl -fsSL https://raw.githubusercontent.com/Aetherdz/atheer-tg-media-bot/main/install.sh | bash -s -- --docker</pre>
+              </div>
+            </div>
+
+            <div class="step-card">
+              <div class="step-top">
+                <span class="step-label"><span class="step-badge">2</span> بناء وتشغيل حاوية البوت وخادم Local Bot API بالخلفية</span>
+                <button type="button" class="copy-btn" data-copy="docker compose up -d --build">
+                  <span class="copy-label">نسخ</span>
+                </button>
+              </div>
+              <div class="code-block ltr">
+                <pre>docker compose up -d --build</pre>
+              </div>
+            </div>
+
+            <div class="step-card">
+              <div class="step-top">
+                <span class="step-label"><span class="step-badge">3</span> متابعة سجلات البوت المباشرة للتحقق من التشغيل</span>
+                <button type="button" class="copy-btn" data-copy="docker compose logs -f bot">
+                  <span class="copy-label">نسخ</span>
+                </button>
+              </div>
+              <div class="code-block ltr">
+                <pre>docker compose logs -f bot</pre>
+              </div>
+            </div>
+          </div>
+
+          <div class="guide-tip">
+            <strong>ملاحظة 2 GB:</strong> تأكد من إدخال <code class="ltr">TELEGRAM_API_ID</code> و<code class="ltr">TELEGRAM_API_HASH</code> في ملف <code class="ltr">.env</code> (من <code class="ltr">my.telegram.org/apps</code>) ليعمل خادم Local Bot API بمشاركة مجلد <code class="ltr">/data/tmp</code> بدون نسخ عبر HTTP.
+          </div>
+        </div>
+
+        <!-- Guide 3: Manual Rust Build -->
+        <div id="gpanel-rust" class="guide-panel" role="tabpanel" aria-labelledby="gtab-rust" data-guide-panel="rust">
+          <div class="guide-panel-head">
+            <h3>البناء اليدوي من المصدر بلغة <code class="ltr">Rust</code></h3>
+            <span class="pipe-badge ltr">Cargo Release</span>
+          </div>
+
+          <div class="guide-steps">
+            <div class="step-card">
+              <div class="step-top">
+                <span class="step-label"><span class="step-badge">1</span> استنساخ المستودع وبناء النسخة المحسّنة (Release)</span>
+                <button type="button" class="copy-btn" data-copy="git clone https://github.com/Aetherdz/atheer-tg-media-bot.git && cd atheer-tg-media-bot && cargo build --release --locked">
+                  <span class="copy-label">نسخ</span>
+                </button>
+              </div>
+              <div class="code-block ltr">
+                <pre>git clone https://github.com/Aetherdz/atheer-tg-media-bot.git &amp;&amp; cd atheer-tg-media-bot
+cargo build --release --locked</pre>
+              </div>
+            </div>
+
+            <div class="step-card">
+              <div class="step-top">
+                <span class="step-label"><span class="step-badge">2</span> وضع ملف <code class="ltr">.env</code> ثم تشغيل الملف التنفيذي</span>
+                <button type="button" class="copy-btn" data-copy="./target/release/tg-media-bot">
+                  <span class="copy-label">نسخ</span>
+                </button>
+              </div>
+              <div class="code-block ltr">
+                <pre>./target/release/tg-media-bot</pre>
+              </div>
+            </div>
+          </div>
+
+          <div class="guide-tip">
+            <strong>المتطلبات المثبّتة على النظام (<code class="ltr">PATH</code>):</strong>
+            تأكد من توفر الأدوات الخمس التالية لضمان أقصى سرعة ودعم كامل لكل المنصات وسلايدشو الصور:
+            <div class="req-pills ltr" aria-label="المتطلبات الأساسية">
+              <span class="req-pill">yt-dlp</span>
+              <span class="req-pill">gallery-dl</span>
+              <span class="req-pill">aria2c</span>
+              <span class="req-pill">ffmpeg</span>
+              <span class="req-pill">deno</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-mark">
+        <span>⸢ 🪶╎𝑨𝒕𝒉𝒆𝒆𝒓 ⸥</span>
+      </div>
+
+      <div>
+        مبني بلغة Rust ومفتوح المصدر برخصة MIT — <a href="./index.html" style="text-decoration:underline;text-underline-offset:3px;">العودة إلى الصفحة الرئيسية</a>.
+      </div>
+
+      <div class="footer-links">
+        <a href="./index.html">الرئيسية</a>
+        <a href="https://github.com/Aetherdz/atheer-tg-media-bot" target="_blank" rel="noopener noreferrer">المستودع على GitHub</a>
+        <a href="https://github.com/Aetherdz/atheer-tg-media-bot/issues" target="_blank" rel="noopener noreferrer">الإبلاغ عن مشكلة</a>
+        <a href="#top">الأعلى ↑</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="./app.js" defer></script>
+  <script src="./download.js" defer></script>
+</body>
+</html>
